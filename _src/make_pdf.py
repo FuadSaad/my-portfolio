@@ -22,7 +22,7 @@ JOBS = [
     ("file:///" + os.path.join(ROOT, "_src", "cv-ats.html").replace("\\", "/"), "Md_Fuad_Hossain_Saad_CV.pdf"),
     ("http://localhost:5500/cv.html", "Md_Fuad_Hossain_Saad_CV_Designed.pdf"),
 ]
-profile = os.path.join(tempfile.gettempdir(), "render-chrome-profile")
+profile = tempfile.mkdtemp(prefix="cv-pdf-")   # fresh profile each run, so no cached page or CSS is reused
 for url, name in JOBS:
     out = os.path.join(ROOT, "assets", name)
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", f"--user-data-dir={profile}", "--no-pdf-header-footer",
