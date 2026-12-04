@@ -1,0 +1,122 @@
+  <main class="contact-page">
+    <section class="contact">
+      <div class="container">
+        <div class="contact__head">
+          <h1 class="page-title split-reveal"><span class="footer__avatar"><img src="assets/img/fuad-avatar.webp" alt="" /></span>Let’s start a<br>project together</h1>
+          <svg class="footer__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 8v11H8"/></svg>
+        </div>
+
+        <div class="contact__grid">
+          <!-- ============ FORM ============ -->
+          <div class="form-wrap">
+            <form class="form" id="contact-form" novalidate>
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+              <label class="field">
+                <span class="field__num">01</span>
+                <span class="field__label">What’s your name?</span>
+                <input name="name" type="text" autocomplete="name" placeholder="John Doe *" required />
+                <span class="field__ok" aria-hidden="true">✓</span>
+              </label>
+              <label class="field">
+                <span class="field__num">02</span>
+                <span class="field__label">What’s your email?</span>
+                <input name="email" type="email" autocomplete="email" placeholder="john@doe.com *" required />
+                <span class="field__ok" aria-hidden="true">✓</span>
+              </label>
+              <label class="field">
+                <span class="field__num">03</span>
+                <span class="field__label">What’s the name of your organization?</span>
+                <input name="org" type="text" autocomplete="organization" placeholder="John &amp; Doe ®" />
+              </label>
+              <fieldset class="field field--chips">
+                <span class="field__num">04</span>
+                <legend class="field__label">What services are you looking for?</legend>
+                <div class="choice" data-name="services" data-multi>
+                  <button type="button" class="choice__chip">Web development</button>
+                  <button type="button" class="choice__chip">Mobile app</button>
+                  <button type="button" class="choice__chip">ERP / CRM / POS</button>
+                  <button type="button" class="choice__chip">AI / ML</button>
+                  <button type="button" class="choice__chip">UI / UX</button>
+                  <button type="button" class="choice__chip">Something else</button>
+                </div>
+              </fieldset>
+              <fieldset class="field field--chips">
+                <span class="field__num">05</span>
+                <legend class="field__label">When would you like to start?</legend>
+                <div class="choice" data-name="timeline">
+                  <button type="button" class="choice__chip">As soon as possible</button>
+                  <button type="button" class="choice__chip">Within 1–3 months</button>
+                  <button type="button" class="choice__chip">Just exploring</button>
+                </div>
+              </fieldset>
+              <label class="field">
+                <span class="field__num">06</span>
+                <span class="field__label">Your message</span>
+                <textarea name="message" rows="4" maxlength="1500" placeholder="Hello Fuad, can you help me with ... *" required></textarea>
+                <span class="field__count"><span>0</span> / 1500</span>
+              </label>
+              <div class="form__submit">
+                <button type="submit" class="cta-circle magnetic"><span class="magnetic-inner"><span class="send-label">Send it!</span></span><span class="cta-circle__fill"></span></button>
+              </div>
+              <p class="form__note" aria-live="polite"></p>
+            </form>
+
+            <!-- shown after sending -->
+            <div class="form-done" hidden>
+              <span class="form-done__check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></span>
+              <h2 class="form-done__title">Thanks<span class="form-done__name"></span>!</h2>
+              <p class="form-done__text"></p>
+              <div class="form-done__actions">
+                <button type="button" class="pill-btn pill-btn--dark magnetic" data-reset><span class="magnetic-inner">Send another message</span><span class="pill-btn__fill"></span></button>
+                <a href="work.html" class="pill-btn pill-btn--dark magnetic"><span class="magnetic-inner">Browse my work</span><span class="pill-btn__fill"></span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ SIDEBAR ============ -->
+          <aside class="contact__side">
+            <div class="c-card c-card--me">
+              <div class="contact__avatar"><img src="assets/img/fuad-avatar.webp" alt="Md. Fuad Hossain Saad" /></div>
+              <div>
+                <p class="c-card__name">Md. Fuad Hossain Saad</p>
+                <p class="c-card__muted">Software Developer · AI/ML</p>
+              </div>
+            </div>
+
+            <div class="c-card">
+              <p class="eyebrow eyebrow--light">Contact details</p>
+              <div class="c-row">
+                <a href="mailto:contactwithfuad@gmail.com" class="u-line">contactwithfuad@gmail.com</a>
+                <button type="button" class="c-icon" data-copy="contactwithfuad@gmail.com" aria-label="Copy email address">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                </button>
+              </div>
+              <div class="c-row">
+                <a href="tel:+8801943033803" class="u-line">+880 1943-033803</a>
+                <button type="button" class="c-icon" data-copy="+8801943033803" aria-label="Copy phone number">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="c-card c-card--time">
+              <p class="eyebrow eyebrow--light">Local time</p>
+              <p class="c-clock"><span class="local-clock">--:--</span><small class="local-ampm"></small></p>
+              <p class="c-card__muted">Mohakhali, Dhaka · GMT+6</p>
+            </div>
+
+            <div class="c-card">
+              <p class="eyebrow eyebrow--light">Elsewhere</p>
+              <div class="c-links">
+                <a href="https://www.linkedin.com/in/fuadhossainsaad" target="_blank" rel="noopener" class="c-link">LinkedIn <span>↗</span></a>
+                <a href="https://www.researchgate.net/profile/Md-Fuad-Saad" target="_blank" rel="noopener" class="c-link">ResearchGate <span>↗</span></a>
+                <a href="https://www.instagram.com/fuad_hossain_saad/" target="_blank" rel="noopener" class="c-link">Instagram <span>↗</span></a>
+                <a href="cv.html" class="c-link">Resume <span>→</span></a>
+                <a href="work.html" class="c-link">Work <span>→</span></a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>

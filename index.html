@@ -1,1360 +1,550 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Primary Meta Tags -->
-  <title>Md Fuad Hossain Saad | Software &amp; Web Developer @ Mariners Group</title>
-  <meta name="title" content="Md Fuad Hossain Saad | Software &amp; Web Developer @ Mariners Group">
-  <meta name="description"
-    content="Official portfolio of Md Fuad Hossain Saad. Junior Software &amp; Web Developer at Mariners Group. Engineering scalable full-stack web platforms (Next.js, Node.js), Flutter mobile apps, and published AI/ML research.">
-  <meta name="keywords"
-    content="Md Fuad Hossain Saad, Software Developer, Web Developer, Mariners Group, Next.js, Node.js, Flutter, Machine Learning, Deep Learning, Explainable AI, DIU">
-  <meta name="author" content="Md Fuad Hossain Saad">
-  <meta name="theme-color" content="#00b4d8">
-
-  <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://fuadsaad.github.io/my-portfolio/">
-  <meta property="og:site_name" content="Md Fuad Hossain Saad Portfolio">
-  <meta property="og:title" content="Md Fuad Hossain Saad | Software &amp; Web Developer @ Mariners Group">
-  <meta property="og:description"
-    content="Junior Software &amp; Web Developer at Mariners Group. Building scalable Next.js &amp; Node.js web platforms, cross-platform Flutter mobile apps, and published AI/ML research.">
-  <meta property="og:image" content="https://fuadsaad.github.io/my-portfolio/assets/og-preview.png">
-  <meta property="og:image:secure_url" content="https://fuadsaad.github.io/my-portfolio/assets/og-preview.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Md Fuad Hossain Saad - Software &amp; Web Developer Portfolio Preview">
-
-  <!-- Twitter / X Cards -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://fuadsaad.github.io/my-portfolio/">
-  <meta name="twitter:title" content="Md Fuad Hossain Saad | Software &amp; Web Developer @ Mariners Group">
-  <meta name="twitter:description"
-    content="Junior Software &amp; Web Developer at Mariners Group. Full-stack web systems, Flutter mobile engineering, and AI/ML research.">
-  <meta name="twitter:image" content="https://fuadsaad.github.io/my-portfolio/assets/og-preview.png">
-
-  <!-- Favicon & App Icons -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/pages.css">
-
-  <style>
-    /* Profile Photo Styles */
-    .profile-photo-container {
-      text-align: center;
-      margin-bottom: 1.75rem;
-      position: relative;
-      z-index: 10;
-    }
-
-    .profile-photo-wrapper {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-      animation: fadeInScale 0.8s ease-out;
-    }
-
-    .profile-photo {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid rgba(56, 189, 248, 0.45);
-      box-shadow:
-        0 14px 30px -5px rgba(0, 0, 0, 0.7),
-        0 0 20px rgba(14, 165, 233, 0.25);
-      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      z-index: 2;
-    }
-
-    .profile-photo:hover {
-      transform: scale(1.03);
-      border-color: #38bdf8;
-      box-shadow:
-        0 18px 36px rgba(0, 0, 0, 0.8),
-        0 0 25px rgba(56, 189, 248, 0.4);
-    }
-
-    .profile-photo-glow {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(14, 165, 233, 0.12), transparent 70%);
-      filter: blur(20px);
-    }
-
-    /* Clean Developer Typography */
-    @keyframes fadeInScale {
-      from {
-        opacity: 0;
-        transform: scale(0.96);
-      }
-
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes slideInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animated-gradient-text {
-      background: linear-gradient(135deg, #0f172a 20%, #0096c7 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .section-preview {
-      margin: 0;
-      padding: 3.25rem 0;
-      animation: fadeInScale 0.8s ease-out;
-      position: relative;
-    }
-
-    .preview-header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .preview-title {
-      font-size: 2.25rem;
-      font-weight: 800;
-      margin-bottom: 0.65rem;
-      animation: slideInUp 0.6s ease-out;
-      color: #0f172a;
-    }
-
-    .preview-subtitle {
-      font-size: 1.05rem;
-      color: var(--color-text-secondary);
-      max-width: 600px;
-      margin: 0 auto;
-      animation: slideInUp 0.6s ease-out 0.1s backwards;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1.25rem;
-      margin: 1.75rem 0 0;
-    }
-
-    @media (min-width: 1100px) {
-      .stats-grid {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-
-    .stat-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem 1.25rem;
-      background: #ffffff;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--color-card-border);
-      border-radius: 1.25rem;
-      transition: all var(--transition-base);
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
-      position: relative;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-    }
-
-    .stat-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: #00b4d8;
-      opacity: 0.85;
-      transition: all 0.3s ease;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(0, 180, 216, 0.45);
-      box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.08), 0 0 16px rgba(0, 180, 216, 0.12);
-    }
-
-    .stat-card:hover::before {
-      opacity: 1;
-      height: 3px;
-    }
-
-    .stat-card:hover .stat-label {
-      color: #0f172a;
-    }
-
-    .stat-number {
-      font-size: 2.75rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 0.4rem;
-      font-family: var(--font-heading);
-    }
-
-    .stat-label {
-      font-size: 0.82rem;
-      color: var(--color-text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      font-weight: 600;
-      transition: color 0.3s ease;
-    }
-
-    .stat-card-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.72rem;
-      color: #0096c7;
-      margin-top: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      opacity: 0.9;
-      font-family: 'Fira Code', monospace;
-      transition: all 0.3s ease;
-    }
-
-    .stat-card:hover .stat-card-hint {
-      opacity: 1;
-      color: #00b4d8;
-      transform: translateX(3px);
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-
-    .feature-card {
-      background: #ffffff;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--color-card-border);
-      border-radius: 1.5rem;
-      padding: 2rem;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
-    }
-
-    .feature-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: #00b4d8;
-      opacity: 0.85;
-      transition: opacity 0.4s ease;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--color-card-border-hover);
-      box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.08), 0 0 16px rgba(0, 180, 216, 0.12);
-    }
-
-    .feature-icon {
-      font-size: 2.5rem;
-      margin-bottom: 1.5rem;
-      display: block;
-      transition: transform 0.4s ease;
-      filter: drop-shadow(0 2px 6px rgba(0, 180, 216, 0.15));
-    }
-
-    .feature-card:hover .feature-icon {
-      transform: scale(1.1) rotate(3deg);
-    }
-
-    .feature-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      color: var(--color-text-primary);
-    }
-
-    .feature-description {
-      color: var(--color-text-secondary);
-      line-height: 1.7;
-      margin-bottom: 0;
-    }
-
-    .project-preview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-
-    .project-preview-card {
-      background: #ffffff;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--color-card-border);
-      border-radius: 1.5rem;
-      padding: 2rem;
-      transition: all 0.4s ease;
-      cursor: pointer;
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project-preview-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: #00b4d8;
-      opacity: 0.85;
-    }
-
-    .project-preview-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--color-card-border-hover);
-      box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.08), 0 0 16px rgba(0, 180, 216, 0.12);
-    }
-
-    .project-preview-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-      color: #0f172a;
-    }
-
-    .project-preview-desc {
-      font-size: 0.875rem;
-      color: var(--color-text-secondary);
-      margin-bottom: 1rem;
-      line-height: 1.6;
-    }
-
-    .tech-tag {
-      display: inline-block;
-      padding: 0.2rem 0.65rem;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      color: #0284c7;
-      font-weight: 500;
-      font-family: 'Fira Code', monospace;
-      margin-right: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .cta-section {
-      text-align: center;
-      padding: 3.25rem 2rem;
-      margin: 3.5rem auto;
-      max-width: 1100px;
-      background: #ffffff;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 1.5rem;
-      border: 1px solid var(--color-card-border);
-      box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.06);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: #00b4d8;
-    }
-
-    .cta-title {
-      font-size: 2.5rem;
-      font-weight: 800;
-      margin-bottom: 1.5rem;
-      animation: slideInUp 0.6s ease-out;
-      color: #0f172a;
-    }
-
-    .cta-buttons {
-      display: flex;
-      gap: 1.5rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .profile-photo-wrapper {
-        width: 150px;
-        height: 150px;
-      }
-
-      .preview-title {
-        font-size: 2rem;
-      }
-
-      .stat-number {
-        font-size: 2rem;
-      }
-
-      .cta-title {
-        font-size: 2rem;
-      }
-    }
-  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Md. Fuad Hossain Saad • Software Developer</title>
+  <meta name="description" content="Md. Fuad Hossain Saad — Software Developer from Dhaka, Bangladesh. ERP, CRM & POS platforms, web and mobile apps, and applied machine-learning research." />
+  <meta property="og:title" content="Md. Fuad Hossain Saad • Software Developer" />
+  <meta property="og:description" content="Web & mobile applications, enterprise software and AI/ML research." />
+  <meta property="og:image" content="https://md-fuad-hossain-saad.vercel.app/assets/img/fuad-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1C1D20" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Md. Fuad Hossain Saad", "jobTitle": "Software Developer", "worksFor": {"@type": "Organization", "name": "Mariners Group"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Daffodil International University"}, "address": {"@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD"}, "email": "mailto:contactwithfuad@gmail.com", "url": "https://md-fuad-hossain-saad.vercel.app", "knowsAbout": ["CRM", "ERP", "Flutter", "Machine Learning", "Neon", "Next.js", "POS", "PostgreSQL", "PyTorch", "Python", "React Native"], "sameAs": ["https://www.linkedin.com/in/fuadhossainsaad", "https://www.researchgate.net/profile/Md-Fuad-Saad", "https://www.instagram.com/fuad_hossain_saad/"]}</script>
+  <script>
+    /* coming from another page of this site? keep the transition overlay up until main.js animates it away */
+    try { if (sessionStorage.getItem("pt")) { document.documentElement.classList.add("pt-enter"); setTimeout(function () { document.documentElement.classList.remove("pt-enter"); }, 4000); } } catch (e) {}
+  </script>
 </head>
+<body class="is-loading" data-page="Home">
 
-<body>
+  <!-- ============ PRELOADER (home only) ============ -->
+  <div class="loader" aria-hidden="true">
+    <p class="loader__word"><span class="loader__dot"></span><span class="loader__text">Hello</span></p>
+    <svg class="loader__curve" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 0 Q500 100 1000 0 Z"/></svg>
+  </div>
 
-  <!-- NAVIGATION -->
-  <nav class="navbar">
-    <div class="container">
-      <a href="index.html" class="navbar-brand">Fuad<span style="color: #00b4d8;">.</span></a>
+  <!--#include shared-chrome-->
+  <!-- ============ PAGE TRANSITION ============ -->
+  <div class="transition" aria-hidden="true">
+    <svg class="transition__curve transition__curve--top" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 100 Q500 0 1000 100 Z"/></svg>
+    <p class="transition__word"><span class="loader__dot"></span><span class="transition__text"></span></p>
+    <svg class="transition__curve transition__curve--bottom" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 0 Q500 100 1000 0 Z"/></svg>
+  </div>
 
-      <button class="nav-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
-        <li class="nav-item"><a href="pages/about.html" class="nav-link">About</a></li>
-        <li class="nav-item"><a href="pages/skills.html" class="nav-link">Skills</a></li>
-        <li class="nav-item"><a href="pages/projects.html" class="nav-link">Projects</a></li>
-        <li class="nav-item"><a href="pages/research.html" class="nav-link">Research</a></li>
-        <li class="nav-item"><a href="pages/experience.html" class="nav-link">Experience</a></li>
-        <li class="nav-item"><a href="pages/contact.html" class="nav-link">Contact</a></li>
-        <li class="nav-item nav-item-mobile-cv"><a href="assets/Md_Fuad_Hossain_Saad_Resume.pdf" target="_blank" rel="noopener" download="Md_Fuad_Hossain_Saad_Resume.pdf" class="nav-link">📄 Download Resume (PDF)</a></li>
-      </ul>
-
-      <div class="navbar-actions">
-        <a href="assets/Md_Fuad_Hossain_Saad_Resume.pdf" target="_blank" rel="noopener" download="Md_Fuad_Hossain_Saad_Resume.pdf" class="navbar-cv-btn" title="Download Official Curriculum Vitae">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-          <span>Resume / CV</span>
-        </a>
+  <!-- ============ FLOATING MENU BUTTON + SIDE MENU ============ -->
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false">
+    <span class="menu-btn__inner"><span class="menu-btn__lines"></span></span>
+  </button>
+  <aside class="side-menu" aria-hidden="true">
+    <div class="side-menu__inner">
+      <p class="eyebrow eyebrow--light">Navigation</p>
+      <nav class="side-menu__nav">
+        <a href="index.html" data-nav="Home"><span class="dot"></span>Home</a>
+        <a href="work.html" data-nav="Work"><span class="dot"></span>Work</a>
+        <a href="about.html" data-nav="About"><span class="dot"></span>About</a>
+        <a href="cv.html" data-nav="Resume"><span class="dot"></span>Resume</a>
+        <a href="contact.html" data-nav="Contact"><span class="dot"></span>Contact</a>
+      </nav>
+      <div class="side-menu__socials">
+        <p class="eyebrow eyebrow--light">Socials</p>
+        <a href="https://www.linkedin.com/in/fuadhossainsaad" target="_blank" rel="noopener" class="u-line">LinkedIn</a>
+        <a href="https://www.researchgate.net/profile/Md-Fuad-Saad" target="_blank" rel="noopener" class="u-line">ResearchGate</a>
+        <a href="https://www.instagram.com/fuad_hossain_saad/" target="_blank" rel="noopener" class="u-line">Instagram</a>
+        <a href="mailto:contactwithfuad@gmail.com" class="u-line">Email</a>
       </div>
     </div>
-  </nav>
+    <svg class="side-menu__curve" viewBox="0 0 100 1000" preserveAspectRatio="none"><path d="M100 0 L100 1000 Q-100 500 100 0"/></svg>
+  </aside>
+  <div class="menu-overlay"></div>
 
-  <!-- HERO SECTION: EDITORIAL CLEAN DEVELOPER LAYOUT (INSPIRED BY REFERENCE DESIGN) -->
-  <section class="clean-hero-wrapper" id="home">
-    <!-- Giant Subtle Editorial Watermark -->
-    <div class="clean-hero-watermark" aria-hidden="true">DEVELOPER</div>
-
-    <!-- Left Rotated Social Sidebar -->
-    <div class="clean-hero-sidebar">
-      <a href="https://github.com/FuadSaad" target="_blank" rel="noopener">GitHub</a>
-      <span class="sidebar-bullet"></span>
-      <a href="https://www.linkedin.com/in/fuadhossainsaad" target="_blank" rel="noopener">LinkedIn</a>
-      <span class="sidebar-bullet"></span>
-      <a href="https://www.researchgate.net/profile/Md-Fuad-Saad" target="_blank" rel="noopener">ResearchGate</a>
-      <span class="sidebar-bullet"></span>
-      <a href="mailto:contactwithfuad@gmail.com" data-copy-email data-email="contactwithfuad@gmail.com" title="Click to copy contactwithfuad@gmail.com">Copy Email</a>
-    </div>
-
-    <div class="clean-hero-container">
-      <!-- Left Column: Typography & Actions -->
-      <div class="clean-hero-left scroll-animate">
-        <!-- Top Accent Bar -->
-        <div class="clean-hero-accent-bar"></div>
-
-        <!-- Big Bold Title -->
-        <h1 class="clean-hero-title">
-          App &amp; Software<br>
-          Developer
-        </h1>
-
-        <!-- Author Name Divider matching the reference -->
-        <div class="clean-hero-name-divider">
-          <span class="clean-hero-name">MD FUAD HOSSAIN SAAD</span>
-          <span class="clean-hero-line"></span>
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <a href="index.html" class="logo" aria-label="Home">
+      <span class="logo__copy">©</span>
+      <span class="logo__roll">
+        <span class="logo__a">Code by</span>
+        <span class="logo__b">Fuad</span>
+        <span class="logo__c">Hossain Saad</span>
+      </span>
+    </a>
+    <nav class="header__nav">
+      <a href="work.html" class="nav-link magnetic" data-nav="Work"><span class="magnetic-inner">Work</span></a>
+      <a href="about.html" class="nav-link magnetic" data-nav="About"><span class="magnetic-inner">About</span></a>
+      <a href="contact.html" class="nav-link magnetic" data-nav="Contact"><span class="magnetic-inner">Contact</span></a>
+    </nav>
+    <button class="header__menu" aria-label="Open menu">Menu<span></span></button>
+  </header>
+  <!-- ============ PROJECT DRAWER ============ -->
+  <div class="drawer" aria-hidden="true">
+    <div class="drawer__overlay" data-close></div>
+    <article class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" data-lenis-prevent>
+      <span class="drawer__progress" aria-hidden="true"><i></i></span>
+      <button class="drawer__close magnetic" data-close aria-label="Close project"><span class="magnetic-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
+      <div class="drawer__media">
+        <span class="drawer__ghost" aria-hidden="true"></span>
+        <span class="drawer__index"></span>
+        <div class="drawer__stage"></div>
+      </div>
+      <div class="drawer__content">
+        <p class="drawer__tags"><span class="drawer__type"></span><span class="drawer__org"></span></p>
+        <h2 class="drawer__title" id="drawer-title"></h2>
+        <p class="drawer__summary"></p>
+        <dl class="drawer__meta">
+          <div><span class="dm-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><dt>Role</dt><dd data-f="role"></dd></div>
+          <div><span class="dm-ico"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></span><dt>Organisation</dt><dd data-f="org"></dd></div>
+          <div><span class="dm-ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><dt>Services</dt><dd data-f="services"></dd></div>
+        </dl>
+        <section class="drawer__block">
+          <p class="eyebrow">Highlights</p>
+          <ol class="drawer__points"></ol>
+        </section>
+        <section class="drawer__block">
+          <p class="eyebrow">Built with</p>
+          <div class="drawer__stack"></div>
+        </section>
+        <section class="drawer__block drawer__gallery-wrap" hidden>
+          <p class="eyebrow">Screens</p>
+          <div class="drawer__gallery"></div>
+        </section>
+        <div class="drawer__cta">
+          <div class="drawer__cta-txt">
+            <p class="drawer__cta-title">Like what you see?</p>
+            <p>Let’s build something like this for your business.</p>
+          </div>
+          <div class="drawer__actions">
+            <a class="pill-btn pill-btn--solid drawer__link magnetic" target="_blank" rel="noopener"><span class="magnetic-inner">Visit live site ↗</span><span class="pill-btn__fill"></span></a>
+            <a href="contact.html" class="pill-btn magnetic"><span class="magnetic-inner">Start a similar project</span><span class="pill-btn__fill"></span></a>
+          </div>
         </div>
-
-        <!-- Description -->
-        <p class="clean-hero-desc">
-          Junior Software &amp; Web Developer at <strong>Mariners Group</strong>. Engineering scalable full-stack web platforms, cross-platform mobile apps for Android &amp; iOS with Flutter, and data-driven systems.
-        </p>
-
-        <!-- Tech Matrix Pills -->
-        <div class="clean-hero-tags">
-          <span class="clean-hero-tag"><span class="tag-dot"></span>Next.js &amp; Node.js</span>
-          <span class="clean-hero-tag"><span class="tag-dot"></span>Flutter (Android &amp; iOS)</span>
-          <span class="clean-hero-tag"><span class="tag-dot"></span>Supabase &amp; SQL</span>
-          <span class="clean-hero-tag"><span class="tag-dot"></span>AWS &amp; Hostinger VPS</span>
-          <span class="clean-hero-tag"><span class="tag-dot"></span>AI &amp; ML Research</span>
+        <div class="drawer__nav">
+          <button class="dn" data-step="-1"><span class="dn__thumb"></span><span class="dn__txt"><small>← Previous</small><b></b></span></button>
+          <button class="dn dn--next" data-step="1"><span class="dn__txt"><small>Next →</small><b></b></span><span class="dn__thumb"></span></button>
         </div>
+      </div>
+    </article>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <!--/include shared-chrome-->
 
-        <!-- Clean High-Contrast Action Buttons -->
-        <div class="clean-hero-actions">
-          <a href="pages/contact.html" class="btn-solid-dark">
-            <span>Get In Touch</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__img-wrap">
+        <img src="assets/img/fuad-hero.webp" alt="Portrait of Md. Fuad Hossain Saad" class="hero__img" fetchpriority="high" />
+      </div>
+
+      <div class="hero__location">
+        <span class="hero__location-text">Located<br>in Dhaka,<br>Bangladesh</span>
+        <span class="hero__globe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><ellipse class="globe-spin" cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 7h16M4 17h16"/></svg>
+        </span>
+      </div>
+
+      <div class="hero__role">
+        <svg class="hero__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 8v11H8"/></svg>
+        <p>Software Developer<br>&amp; AI/ML Researcher</p>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true"><span class="hero__mouse"><i></i></span><span>Scroll</span></div>
+
+      <div class="hero__marquee">
+        <div class="marquee__track">
+          <h1 class="marquee__text">Fuad Hossain Saad<span> — </span></h1>
+          <span class="marquee__text" aria-hidden="true">Fuad Hossain Saad<span> — </span></span>
+          <span class="marquee__text" aria-hidden="true">Fuad Hossain Saad<span> — </span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTRO ============ -->
+    <section class="intro">
+      <div class="container intro__grid">
+        <h2 class="intro__lead scrub-words">Helping businesses <span class="inl inl--face"><img src="assets/img/fuad-avatar.webp" alt="" /></span> run smarter with dependable software. From ERP <span class="inl inl--dash"><img src="assets/img/work/crm-app.webp" alt="" /></span> and CRM to mobile apps <span class="inl inl--app"><img src="assets/img/work/biniyog-app.webp" alt="" /></span> — practical, fast and always built with care.</h2>
+        <div class="intro__side">
+          <div class="nowcard reveal">
+            <p class="nowcard__head"><span>Right now</span><span class="nowcard__open"><i></i>Open to projects</span></p>
+            <ul class="now" aria-label="Currently">
+              <li><span class="now__dot"></span><span><b>Building</b> ERP, CRM &amp; POS at Mariners Group</span></li>
+              <li><span class="now__dot now__dot--alt"></span><span><b>Researching</b> NeuroGAT for Alzheimer’s classification</span></li>
+            </ul>
+          </div>
+          <p class="reveal">The combination of my passion for code, data &amp; clean interfaces puts me in a unique place between product development and AI research.</p>
+          <a href="about.html" class="round-btn round-btn--dark magnetic">
+            <span class="magnetic-inner">About me</span>
+            <span class="round-btn__fill"></span>
           </a>
-          <a href="#featured-projects" class="btn-outline-soft">
-            <span>Explore Projects</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats">
+      <div class="container">
+        <div class="bento">
+          <a href="#erp" data-project="erp" class="bento__card bento__card--ent">
+            <div class="bento__txt">
+              <span class="bento__num"><span data-count="3">3</span></span>
+              <p class="bento__label">Enterprise systems in daily use</p>
+              <p class="bento__chips"><span>ERP</span><span>CRM</span><span>POS</span></p>
+            </div>
+            <div class="bento__fan" aria-hidden="true">
+              <img src="assets/img/work/pos.webp" alt="" loading="lazy" />
+              <img src="assets/img/work/crm-app.webp" alt="" loading="lazy" />
+              <img src="assets/img/work/erp-app.webp" alt="" loading="lazy" />
+            </div>
+            <span class="bento__go" aria-hidden="true">↗</span>
+          </a>
+          <a href="work.html" class="bento__card bento__card--web">
+            <div class="bento__txt">
+              <span class="bento__num"><span data-count="7">7</span>+</span>
+              <p class="bento__label">Business websites built &amp; maintained</p>
+            </div>
+            <div class="bento__sites" aria-hidden="true">
+              <img src="assets/img/work/sukherhat.webp" alt="" loading="lazy" />
+              <img src="assets/img/work/marineshadi.webp" alt="" loading="lazy" />
+              <img src="assets/img/work/bridgeone.webp" alt="" loading="lazy" />
+            </div>
+            <span class="bento__go" aria-hidden="true">↗</span>
+          </a>
+          <a href="#biniyog-app" data-project="biniyog-app" class="bento__card bento__card--app">
+            <div class="bento__txt">
+              <span class="bento__num"><span data-count="2">2</span></span>
+              <p class="bento__label">Mobile apps live on Google Play</p>
+            </div>
+            <div class="bento__phones" aria-hidden="true">
+              <img src="assets/img/work/ondeen.webp" alt="" loading="lazy" />
+              <img src="assets/img/work/biniyog-app.webp" alt="" loading="lazy" />
+            </div>
+          </a>
+          <a href="about.html" class="bento__card bento__card--res">
+            <div class="bento__txt">
+              <span class="bento__num"><span data-count="2">2</span></span>
+              <p class="bento__label">Published conference papers in ML</p>
+            </div>
+            <svg class="bento__net" viewBox="0 0 220 120" aria-hidden="true">
+              <g class="net-links"><path d="M20 30 80 18M20 30 80 60M20 30 80 102M20 90 80 18M20 90 80 60M20 90 80 102M80 18 140 40M80 60 140 40M80 102 140 40M80 18 140 84M80 60 140 84M80 102 140 84M140 40 200 60M140 84 200 60" /></g>
+              <g class="net-nodes"><circle cx="20" cy="30" r="6"/><circle cx="20" cy="90" r="6"/><circle cx="80" cy="18" r="6"/><circle cx="80" cy="60" r="6"/><circle cx="80" cy="102" r="6"/><circle cx="140" cy="40" r="6"/><circle cx="140" cy="84" r="6"/><circle cx="200" cy="60" r="8"/></g>
+            </svg>
+            <span class="bento__tag">NeuroGAT · Alzheimer’s MRI</span>
           </a>
         </div>
       </div>
+    </section>
 
-      <!-- Right Column: Editorial Portrait & Floating Experience Badge -->
-      <div class="clean-hero-visual scroll-animate" style="animation-delay: 0.15s;">
-        <!-- Backdrop Glow & Ring -->
-        <div class="clean-visual-backdrop"></div>
-
-        <!-- Portrait Frame -->
-        <div class="clean-photo-frame">
-          <div class="clean-photo-status">
-            <span class="clean-status-dot"></span>
-            <span>Mariners Group &bull; Active Dev</span>
+    <!-- ============ TECH BAND ============ -->
+    <section class="tech" aria-label="Tech stack">
+      <div class="container tech__head">
+        <p class="eyebrow">Toolbox</p>
+        <p class="tech__note">The stack I reach for every day, from database to device.</p>
+      </div>
+      <div class="ribbons">
+        <div class="ribbon ribbon--a">
+          <div class="ribbon__inner">
+            <div class="ribbon__track">
+              <ul class="ribbon__list"><li>Next.js</li><li>Node.js</li><li>Flutter</li><li>Dart</li><li>React Native</li><li>JavaScript</li><li>PHP</li></ul>
+              <ul class="ribbon__list" aria-hidden="true"><li>Next.js</li><li>Node.js</li><li>Flutter</li><li>Dart</li><li>React Native</li><li>JavaScript</li><li>PHP</li></ul>
+            </div>
           </div>
-          <img src="1.png" alt="Md Fuad Hossain Saad — Software &amp; Web Developer" class="clean-photo-img" id="heroProfilePhoto">
         </div>
-
-        <!-- Floating Dark Experience Badge (Inspired by reference '8+ Years Experience') -->
-        <div class="clean-exp-floating-badge">
-          <div class="clean-exp-number">1+</div>
-          <div class="clean-exp-text">
-            <span class="clean-exp-title">Corporate Experience</span>
-            <span class="clean-exp-sub">Mariners Group &bull; Full-Time</span>
+        <div class="ribbon ribbon--b">
+          <div class="ribbon__inner">
+            <div class="ribbon__track">
+              <ul class="ribbon__list"><li>Python</li><li>PyTorch</li><li>Supabase</li><li>Neon</li><li>PostgreSQL</li><li>Firebase</li><li>MySQL</li><li>Prisma</li></ul>
+              <ul class="ribbon__list" aria-hidden="true"><li>Python</li><li>PyTorch</li><li>Supabase</li><li>Neon</li><li>PostgreSQL</li><li>Firebase</li><li>MySQL</li><li>Prisma</li></ul>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SPOTLIGHT: CURRENT PRODUCTION SYSTEMS @ MARINERS GROUP -->
-  <section class="mariners-spotlight-section">
-    <div class="container">
-      <div class="mariners-spotlight-card scroll-animate">
-        <div class="mariners-spotlight-header">
-          <div class="mariners-company-info">
-            <img src="images/mariners-group.png" alt="Mariners Group Corporate Logo" class="mariners-company-logo">
-            <div>
-              <h3 class="mariners-company-title">
-                <span>Mariners Group</span>
-                <span class="mariners-live-pill"><span class="mariners-live-dot"></span> Active in Production</span>
-              </h3>
-              <p class="mariners-company-role">Junior Software &amp; Web Developer &bull; Corporate Headquarters (Mohakhali, Dhaka)</p>
-            </div>
-          </div>
-          <a href="pages/experience.html" class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.55rem 1.25rem;">
-            Corporate Experience &rarr;
-          </a>
-        </div>
-
-        <p class="mariners-desc">
-          Engineering scalable web architectures and mobile solutions. Actively architecting and deploying 3 enterprise platforms with <strong>Next.js</strong>, <strong>Node.js</strong>, <strong>Flutter (Android &amp; Apple iOS)</strong>, <strong>Supabase</strong>, and <strong>AWS &amp; Hostinger VPS</strong>:
-        </p>
-
-        <div class="mariners-platforms-grid">
-          <!-- 1. BridgeOne CRM -->
-          <div class="mariners-platform-item">
-            <div>
-              <div class="mariners-platform-top">
-                <h4 class="mariners-platform-name">BridgeOne CRM</h4>
-                <span class="mariners-platform-tag">Enterprise CRM</span>
-              </div>
-              <p class="mariners-platform-desc">
-                High-volume sales pipeline tracking, lead automation, SMS integration, and deal closing analytics.
-              </p>
-            </div>
-            <a href="https://crm.brg1.io/" target="_blank" rel="noopener" class="mariners-platform-link">
-              <span>Visit crm.brg1.io</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+    <!-- ============ WORK LIST ============ -->
+    <section class="work">
+      <div class="container">
+        <p class="eyebrow">Recent work</p>
+        <ul class="work__list" data-preview>
+          <li class="work__item" data-id="erp">
+            <a href="#erp" data-project="erp">
+              <h3>BridgeOne ERP</h3>
+              <span class="work__meta">Enterprise &amp; Development</span>
             </a>
-          </div>
-
-          <!-- 2. MOHS Venice City -->
-          <div class="mariners-platform-item">
-            <div>
-              <div class="mariners-platform-top">
-                <h4 class="mariners-platform-name">MOHS Venice City</h4>
-                <span class="mariners-platform-tag">Housing Web Portal</span>
-              </div>
-              <p class="mariners-platform-desc">
-                Real estate planned residential mega-project web portal between Uttara &amp; Purbachal with interactive master plans.
-              </p>
-            </div>
-            <a href="https://www.mohsrealestate.com/" target="_blank" rel="noopener" class="mariners-platform-link">
-              <span>Visit mohsrealestate.com</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </li>
+          <li class="work__item" data-id="crm">
+            <a href="#crm" data-project="crm">
+              <h3>BridgeOne CRM</h3>
+              <span class="work__meta">Workflows &amp; Development</span>
             </a>
-          </div>
-
-          <!-- 3. Marine Shadi -->
-          <div class="mariners-platform-item">
-            <div>
-              <div class="mariners-platform-top">
-                <h4 class="mariners-platform-name">Marine Shadi</h4>
-                <span class="mariners-platform-tag">Matrimony &amp; Apps</span>
-              </div>
-              <p class="mariners-platform-desc">
-                Islamic matrimonial platform with strict privacy safeguards, guardian verification, and cross-platform apps.
-              </p>
-            </div>
-            <a href="https://www.marineshadi.com/" target="_blank" rel="noopener" class="mariners-platform-link">
-              <span>Visit marineshadi.com</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </li>
+          <li class="work__item" data-id="pos">
+            <a href="#pos" data-project="pos">
+              <h3>BridgeOne POS</h3>
+              <span class="work__meta">Retail &amp; Development</span>
             </a>
-          </div>
-        </div>
-
-        <!-- MARINERS GROUP: ENTERPRISE SYSTEM ARCHITECTURE FLOW -->
-        <div class="mariners-arch-section">
-          <div class="mariners-arch-header">
-            <div style="display: flex; align-items: center; gap: 0.6rem;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00b4d8" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-              <h4 style="margin: 0; font-size: 1.02rem; font-weight: 700; color: #0f172a;">Enterprise Architecture &amp; Production Flow</h4>
-            </div>
-            <span class="badge" style="background: rgba(0, 180, 216, 0.08); color: #0284c7; border: 1px solid rgba(0, 180, 216, 0.25); font-family: var(--font-code); font-size: 0.72rem;">Full-Stack &bull; Cloud Deployed</span>
-          </div>
-
-          <div class="mariners-arch-flow">
-            <!-- Node 1: Client Layer -->
-            <div class="arch-node">
-              <div class="arch-node-badge">Client Layer</div>
-              <div class="arch-node-title">Web &amp; Mobile UI</div>
-              <div class="arch-node-chips">
-                <span>Next.js 14 App Router</span>
-                <span>Flutter (Android &amp; iOS)</span>
-                <span>Responsive CSS &amp; Web</span>
-              </div>
-            </div>
-
-            <div class="arch-arrow">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </div>
-
-            <!-- Node 2: API & Services -->
-            <div class="arch-node">
-              <div class="arch-node-badge">API Gateway</div>
-              <div class="arch-node-title">Node.js Services</div>
-              <div class="arch-node-chips">
-                <span>Express REST APIs</span>
-                <span>JWT Authentication</span>
-                <span>SMS Gateway Integration</span>
-              </div>
-            </div>
-
-            <div class="arch-arrow">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </div>
-
-            <!-- Node 3: Database Layer -->
-            <div class="arch-node">
-              <div class="arch-node-badge">Data Layer</div>
-              <div class="arch-node-title">Supabase &amp; PostgreSQL</div>
-              <div class="arch-node-chips">
-                <span>Row Level Security (RLS)</span>
-                <span>Realtime WebSockets</span>
-                <span>Relational DB Schemas</span>
-              </div>
-            </div>
-
-            <div class="arch-arrow">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </div>
-
-            <!-- Node 4: Cloud & DevOps -->
-            <div class="arch-node">
-              <div class="arch-node-badge">Cloud &amp; DevOps</div>
-              <div class="arch-node-title">Hostinger VPS &amp; AWS</div>
-              <div class="arch-node-chips">
-                <span>Ubuntu Nginx Proxy</span>
-                <span>PM2 Daemon &amp; SSL</span>
-                <span>AWS S3 &amp; EC2 Compute</span>
-              </div>
-            </div>
-          </div>
+          </li>
+          <li class="work__item" data-id="biniyog-app">
+            <a href="#biniyog-app" data-project="biniyog-app">
+              <h3>Biniyog Club</h3>
+              <span class="work__meta">Mobile App &amp; Flutter</span>
+            </a>
+          </li>
+        </ul>
+        <div class="work__more">
+          <a href="work.html" class="pill-btn magnetic"><span class="magnetic-inner">More work <sup>16</sup></span><span class="pill-btn__fill"></span></a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- WELCOME & STATS SECTION (MATCHING REFERENCE SECTION 2) -->
-  <section class="section-preview" style="background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 3rem 0;">
-    <div class="container">
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.75rem;" class="scroll-animate">
+      <!-- floating preview that follows the cursor -->
+      <div class="preview" aria-hidden="true">
+        <div class="preview__slider"></div>
+      </div>
+      <div class="preview-cursor" aria-hidden="true">View</div>
+    </section>
+
+    <!-- ============ FEATURED: BRIDGEONE ERP + CRM ============ -->
+    <section class="showcase">
+      <div class="container showcase__head">
         <div>
-          <span class="badge badge-published" style="margin-bottom: 0.75rem; border: 1px solid #00b4d8; background: rgba(0, 180, 216, 0.08); color: #0284c7; font-weight: 600;">
-            About Me
-          </span>
-          <h2 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.5px;">
-            Welcome to Fuad Saad's Portfolio
-          </h2>
-          <p style="color: var(--color-text-secondary); max-width: 620px; margin-top: 0.5rem; font-size: 1rem; line-height: 1.6;">
-            Junior Software &amp; Web Developer at Mariners Group corporate office, delivering enterprise software, Next.js web applications, Flutter mobile apps (Android &amp; iOS), and AI research models.
-          </p>
+          <p class="eyebrow">Featured project</p>
+          <h2 class="showcase__title split-reveal">BridgeOne ERP &amp; CRM, running Mariners Group every day</h2>
         </div>
-        <a href="pages/about.html" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.65rem 1.4rem;">
-          View Full Biography &rarr;
-        </a>
-      </div>
-
-      <div class="stats-grid scroll-animate">
-        <a href="pages/projects.html" class="stat-card" data-tilt title="Explore Completed Projects">
-          <div class="stat-number">8+</div>
-          <div class="stat-label">Projects Built</div>
-          <div class="stat-card-hint">Explore Work &rarr;</div>
-        </a>
-        <a href="pages/research.html" class="stat-card" data-tilt title="View Published Papers">
-          <div class="stat-number">2</div>
-          <div class="stat-label">Published Papers</div>
-          <div class="stat-card-hint">View Papers &rarr;</div>
-        </a>
-        <a href="pages/research.html" class="stat-card" data-tilt title="View Ongoing Research">
-          <div class="stat-number">3+</div>
-          <div class="stat-label">Ongoing Works</div>
-          <div class="stat-card-hint">View Research &rarr;</div>
-        </a>
-        <a href="pages/about.html" class="stat-card" data-tilt title="View Academic Credentials">
-          <div class="stat-number">3.51</div>
-          <div class="stat-label">DIU B.Sc. CGPA</div>
-          <div class="stat-card-hint">Academic Bio &rarr;</div>
-        </a>
-        <a href="pages/experience.html" class="stat-card" data-tilt title="View Leadership Roles">
-          <div class="stat-number">5+</div>
-          <div class="stat-label">Leadership Roles</div>
-          <div class="stat-card-hint">View Roles &rarr;</div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-    <!-- HAROLD SERVICES / WHAT I DO SECTION -->
-  <section class="section-preview" style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 3rem 0;">
-    <div class="container">
-      <div class="preview-header">
-        <span class="section-tag">// WHAT I DO</span>
-        <h2 class="preview-title">Engineering Specializations</h2>
-        <p class="preview-subtitle">Full-stack software systems, deep learning architectures, and scalable web solutions</p>
-      </div>
-
-      <div class="harold-service-grid scroll-animate">
-        <div class="harold-service-card">
-          <div class="harold-service-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-          </div>
-          <h3 class="harold-service-title">Full-Stack Web Engineering</h3>
-          <p class="harold-service-desc">
-            Architecting modern responsive web platforms with clean UI/UX, RESTful API services, backend architecture, and robust relational database management.
-          </p>
-        </div>
-
-        <div class="harold-service-card" style="animation-delay: 0.1s;">
-          <div class="harold-service-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04z"></path><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0 1.32-4.24 2.5 2.5 0 0 0-4.44-2.04z"></path></svg>
-          </div>
-          <h3 class="harold-service-title">AI &amp; Machine Learning</h3>
-          <p class="harold-service-desc">
-            Designing deep learning models (3D CNNs, GAT, Stacking Ensembles) and Explainable AI (SHAP, Grad-CAM++) for transparent, high-accuracy prediction.
-          </p>
-        </div>
-
-        <div class="harold-service-card" style="animation-delay: 0.2s;">
-          <div class="harold-service-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-          </div>
-          <h3 class="harold-service-title">Mobile App Development</h3>
-          <p class="harold-service-desc">
-            Cross-platform Flutter &amp; Dart mobile engineering featuring smooth animations, offline-first architectures, Firebase sync, and interactive map interfaces.
-          </p>
-        </div>
-
-        <div class="harold-service-card" style="animation-delay: 0.3s;">
-          <div class="harold-service-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-          </div>
-          <h3 class="harold-service-title">Database &amp; Systems Architecture</h3>
-          <p class="harold-service-desc">
-            Engineering normalized SQL database schemas, query optimization, OpenGL 2D graphics simulations, and reliable version control.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <!-- ABOUT ME SECTION: HAROLD 2-COLUMN SHOWCASE -->
-  <section class="section-preview" id="about" style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 3rem 0;">
-    <div class="container">
-      <div class="harold-about-wrapper scroll-animate">
-        <div>
-          <span class="section-tag">// ABOUT ME</span>
-          <h2 style="font-size: 2.2rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: 1.25rem;">
-            Software Developer, Researcher &amp; Problem Solver
-          </h2>
-          <p style="color: var(--color-text-secondary); line-height: 1.7; font-size: 1rem; margin-bottom: 1.25rem;">
-            I'm <strong>Md Fuad Hossain Saad</strong>, currently working as a <strong>Junior Software &amp; Web Developer at Mariners Group</strong> and a Computer Science &amp; Engineering graduate from <strong>Daffodil International University (CGPA 3.51)</strong>.
-          </p>
-          <p style="color: var(--color-text-secondary); line-height: 1.7; font-size: 1rem; margin-bottom: 2rem;">
-            My engineering work bridges the gap between scalable enterprise web systems and intelligent data-driven models. With published conference papers in machine learning, predictive analytics, and explainable AI, I am committed to creating high-impact digital solutions.
-          </p>
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="pages/about.html" class="btn btn-primary">Full Biography &rarr;</a>
-            <a href="pages/experience.html" class="btn btn-secondary">Industry Experience</a>
-          </div>
-        </div>
-
-        <div>
-          <div class="harold-info-grid">
-            <div class="harold-info-item">
-              <span class="harold-info-label">Full Name</span>
-              <div class="harold-info-value">Md Fuad Hossain Saad</div>
-            </div>
-            <div class="harold-info-item">
-              <span class="harold-info-label">Current Role</span>
-              <div class="harold-info-value">Jr. Software &amp; Web Developer</div>
-            </div>
-            <div class="harold-info-item">
-              <span class="harold-info-label">Company</span>
-              <div class="harold-info-value" style="color: #0096c7;">Mariners Group (Full-time)</div>
-            </div>
-            <div class="harold-info-item">
-              <span class="harold-info-label">Education</span>
-              <div class="harold-info-value">B.Sc. in CSE, DIU (3.51)</div>
-            </div>
-            <div class="harold-info-item">
-              <span class="harold-info-label">Email</span>
-              <div class="harold-info-value" style="font-size: 0.85rem; cursor: pointer; text-decoration: underline; text-decoration-style: dotted;" data-copy-email data-email="contactwithfuad@gmail.com" title="Click to copy email">contactwithfuad@gmail.com</div>
-            </div>
-            <div class="harold-info-item">
-              <span class="harold-info-label">Location</span>
-              <div class="harold-info-value">Mohakhali, Dhaka (On-site)</div>
-            </div>
-          </div>
-
-          <!-- Focus Area Card -->
-          <div style="margin-top: 1.5rem; background: rgba(0, 180, 216, 0.06); border: 1px solid rgba(0, 180, 216, 0.25); border-radius: 12px; padding: 1.25rem;">
-            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
-              <span style="font-size: 1.1rem; color: #0096c7;">⚡</span>
-              <h4 style="font-size: 1rem; color: #0f172a; margin: 0; font-weight: 700;">Specialization Focus</h4>
-            </div>
-            <p style="font-size: 0.88rem; color: #475569; line-height: 1.6; margin: 0;">
-              Production Full-Stack Web Systems &bull; Machine Learning &amp; Deep Neural Networks &bull; Explainable AI &bull; Mobile Engineering
-            </p>
+        <div class="showcase__side">
+          <p class="reveal">Two connected platforms. In the ERP I built every module except Sales, Purchase, HRM and RTM: the dashboard, inventory, accounts, production, assets and the multi-layer approval engine. The CRM tracks every lead from first contact to won deal.</p>
+          <div class="showcase__btns">
+            <a href="#erp" data-project="erp" class="pill-btn pill-btn--solid magnetic"><span class="magnetic-inner">Open ERP</span><span class="pill-btn__fill"></span></a>
+            <a href="#crm" data-project="crm" class="pill-btn magnetic"><span class="magnetic-inner">Open CRM</span><span class="pill-btn__fill"></span></a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- FEATURED PROJECTS SPOTLIGHT (With Realistic Previews) -->
-  <section id="featured-projects" class="section-preview" style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 3rem 0;">
-    <div class="container">
-      <div class="preview-header">
-        <h2 class="preview-title"><span class="animated-gradient-text">Featured Projects</span></h2>
-        <p class="preview-subtitle">Enterprise web platforms, cloud architectures, and cross-platform mobile applications</p>
+      <div class="showcase__stage" aria-label="BridgeOne ERP and CRM screenshots">
+        <div class="showcase__tilt">
+          <figure class="sc-screen sc-screen--erp">
+            <div class="sc-bar"><i></i><i></i><i></i><span>erp.brg1.io</span></div>
+            <img src="assets/img/work/erp-app.webp" alt="BridgeOne ERP dashboard with approvals, alerts and modules" loading="lazy" decoding="async" />
+            <span class="sc-scan" aria-hidden="true"></span>
+          </figure>
+          <figure class="sc-screen sc-screen--crm">
+            <div class="sc-bar"><i></i><i></i><i></i><span>crm.brg1.io</span></div>
+            <img src="assets/img/work/crm-app.webp" alt="BridgeOne CRM dashboard with lead funnel and acquisition channels" loading="lazy" decoding="async" />
+          </figure>
+          <span class="sc-chip sc-chip--1"><b class="sc-chip__ico">✓</b>Multi-layer approvals</span>
+          <span class="sc-chip sc-chip--2"><b class="sc-chip__ico sc-chip__ico--blue">↗</b>Lead conversion funnel</span>
+          <span class="sc-chip sc-chip--3"><b class="sc-chip__ico sc-chip__ico--amber">▦</b>Inventory · Accounts · Production</span>
+          <span class="sc-chip sc-chip--4"><b class="sc-chip__ico sc-chip__ico--violet">◎</b>Acquisition channels</span>
+        </div>
       </div>
+    </section>
 
-      <div class="projects-grid">
-        <!-- Project 1: BridgeOne CRM -->
-        <div class="project-card scroll-animate" data-tilt>
-          <div class="browser-mockup">
-            <div class="browser-header">
-              <div class="browser-dots">
-                <span class="browser-dot dot-red"></span>
-                <span class="browser-dot dot-yellow"></span>
-                <span class="browser-dot dot-green"></span>
+    <!-- ============ SELECTED RESEARCH ============ -->
+    <section class="papers">
+      <div class="container">
+        <div class="papers__head">
+          <p class="eyebrow">Selected research</p>
+          <a href="https://www.researchgate.net/profile/Md-Fuad-Saad" target="_blank" rel="noopener" class="u-line papers__all">All on ResearchGate ↗</a>
+        </div>
+        <ul class="papers__list">
+          <li>
+            <a href="https://www.researchgate.net/profile/Md-Fuad-Saad" target="_blank" rel="noopener" class="paper-row" data-shot="0">
+              <img class="paper-row__thumb" src="assets/img/work/research-late.webp" alt="Illustration: late-submission factors and association rules" loading="lazy" decoding="async" />
+              <span class="paper-row__venue">QPAIN 2026</span>
+              <span class="paper-row__title">Identifying Factors Behind Late Assignment Submission using ML &amp; ARM</span>
+              <span class="paper-row__tags">XGBoost · SVM · Association rules</span>
+              <span class="paper-row__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.researchgate.net/profile/Md-Fuad-Saad" target="_blank" rel="noopener" class="paper-row" data-shot="1">
+              <img class="paper-row__thumb" src="assets/img/work/research-ecom.webp" alt="Illustration: profit forecast and optimised plan" loading="lazy" decoding="async" />
+              <span class="paper-row__venue">ICBISD</span>
+              <span class="paper-row__title">Predictive-Prescriptive Analytics for E-commerce Profit Optimization</span>
+              <span class="paper-row__tags">ANN · Random Forest · XGBoost</span>
+              <span class="paper-row__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="about.html" class="paper-row" data-shot="2">
+              <img class="paper-row__thumb" src="assets/img/work/research-neurogat.webp" alt="Illustration: Grad-CAM on a brain MRI slice and a brain-region graph" loading="lazy" decoding="async" />
+              <span class="paper-row__venue"><span class="pulse"></span>Ongoing</span>
+              <span class="paper-row__title">NeuroGAT: 3D CNN-Transformer Hybrid GNN for Alzheimer’s Classification</span>
+              <span class="paper-row__tags">GNN · Grad-CAM · SHAP · LIME</span>
+              <span class="paper-row__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="paper-preview" aria-hidden="true"><div class="paper-preview__track"><img src="assets/img/work/research-late.webp" alt="" decoding="async" /><img src="assets/img/work/research-ecom.webp" alt="" decoding="async" /><img src="assets/img/work/research-neurogat.webp" alt="" decoding="async" /></div></div>
+    </section>
+
+    <!-- ============ SLIDING ROWS ============ -->
+    <section class="slides">
+      <div class="slides__row slides__row--1">
+        <a href="#mariners" class="tile" data-project="mariners" style="--c:#D5DDE5"><span class="tile__tag">Corporate web</span><strong class="tile__fallback">Mariners Group</strong></a>
+        <a href="#bridgeone" class="tile" data-project="bridgeone" style="--c:#2A2B30;--t:#fff"><span class="tile__tag">Corporate web</span><strong class="tile__fallback">BridgeOne</strong></a>
+        <a href="#marineshadi" class="tile" data-project="marineshadi" style="--c:#EBDDD8"><span class="tile__tag">Matrimony platform</span><strong class="tile__fallback">MarineShadi</strong></a>
+        <a href="#biniyog-web" class="tile" data-project="biniyog-web" style="--c:#D3E6DA"><span class="tile__tag">Investment platform</span><strong class="tile__fallback">Biniyog Club</strong></a>
+        <a href="#mohs" class="tile" data-project="mohs" style="--c:#22304A;--t:#fff"><span class="tile__tag">Business group</span><strong class="tile__fallback">MOHS Group BD</strong></a>
+      </div>
+      <div class="slides__row slides__row--2">
+        <a href="#sukherhat" class="tile" data-project="sukherhat" style="--c:#F1E3BD"><span class="tile__tag">E-commerce</span><strong class="tile__fallback">Sukherhat</strong></a>
+        <a href="#healthscope-bd" class="tile" data-project="healthscope-bd" style="--c:#1F6F4A;--t:#fff"><span class="tile__tag">Flutter · AI</span><strong class="tile__fallback">HealthScope BD</strong></a>
+        <a href="#eyhouse" class="tile" data-project="eyhouse" style="--c:#E2DBF2"><span class="tile__tag">Flutter · Firebase</span><strong class="tile__fallback">EyHouse</strong></a>
+        <a href="#diu-bus" class="tile" data-project="diu-bus" style="--c:#F0D5D0"><span class="tile__tag">IoT · GPS</span><strong class="tile__fallback">DIU Bus E-Ticketing</strong></a>
+        <a href="#ondeen" class="tile" data-project="ondeen" style="--c:#3A2A2A;--t:#fff"><span class="tile__tag">React Native</span><strong class="tile__fallback">Ondeen User</strong></a>
+      </div>
+    </section>
+
+    <!-- ============ SAAS PRODUCT TOUR (autoplays like a video) ============ -->
+    <section class="tour" aria-label="BridgeOne ERP and CRM product tour">
+      <div class="tour__inner">
+        <div class="container tour__top">
+          <div class="tour__head">
+            <p class="tour__eyebrow"><span class="tour__live" aria-hidden="true"></span>Product tour <span class="tour__count"><b class="tour__num">01</b> / 06</span><button type="button" class="tour__play" aria-label="Pause tour"><svg class="tour__ico-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="tour__ico-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></button></p>
+            <div class="tour__caps">
+              <div class="tour__cap"><span class="tour__app">ERP</span><h3>One dashboard for the whole business</h3><p>The dashboard I built: live KPIs, alerts and every module one click away, on data that updates as the team works.</p></div>
+              <div class="tour__cap"><span class="tour__app">ERP</span><h3>Approvals that route themselves</h3><p>The multi-layer approval engine I built sends each sales order, requisition and payment to the right person, in the right order.</p></div>
+              <div class="tour__cap"><span class="tour__app">ERP</span><h3>Most of the ERP, built by me</h3><p>I built Inventory, Accounts, Production, Asset Management, Configuration, BRG Connect and My Workspace, all sharing one login and one database.</p></div>
+              <div class="tour__cap"><span class="tour__app tour__app--crm">CRM</span><h3>Every lead, every team, one view</h3><p>Suspects, active leads, meetings, pipeline and won deals, refreshed in real time for each team.</p></div>
+              <div class="tour__cap"><span class="tour__app tour__app--crm">CRM</span><h3>A funnel you can actually read</h3><p>See leads move from MQL to demo, opportunity and client, and how long each stage takes.</p></div>
+              <div class="tour__cap"><span class="tour__app tour__app--crm">CRM</span><h3>Know where clients come from</h3><p>Acquisition channels broken down by source, so marketing effort follows what works.</p></div>
+            </div>
+          </div>
+          <ol class="tour__tabs">
+            <li><button type="button"><span>Overview</span><i><b></b></i></button></li>
+            <li><button type="button"><span>Approvals</span><i><b></b></i></button></li>
+            <li><button type="button"><span>Modules</span><i><b></b></i></button></li>
+            <li><button type="button"><span>Pipeline</span><i><b></b></i></button></li>
+            <li><button type="button"><span>Funnel</span><i><b></b></i></button></li>
+            <li><button type="button"><span>Channels</span><i><b></b></i></button></li>
+          </ol>
+        </div>
+
+        <div class="container tour__stage">
+          <div class="tour__window">
+            <div class="tour__bar">
+              <span class="tour__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="tour__switch" aria-hidden="true"><span class="tour__pill"></span><b>ERP</b><b>CRM</b></span>
+              <span class="tour__url"><span class="tour__url-a">erp.brg1.io</span><span class="tour__url-b">crm.brg1.io</span></span>
+            </div>
+            <div class="tour__view">
+              <div class="tour__canvas">
+                <img class="tour__shot tour__shot--erp" src="assets/img/work/erp-app.webp" alt="BridgeOne ERP dashboard" loading="lazy" decoding="async" />
+                <img class="tour__shot tour__shot--crm" src="assets/img/work/crm-app.webp" alt="BridgeOne CRM dashboard" loading="lazy" decoding="async" />
               </div>
-              <div class="browser-address-bar">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                <span>crm.brg1.io</span>
+              <span class="tour__ring" aria-hidden="true"></span>
+              <span class="tour__cursor" aria-hidden="true"><span class="tour__ripple"></span><svg viewBox="0 0 24 24"><path d="M4 2.5 4 19l4.6-4.1 3 6.6 2.8-1.2-2.9-6.5 6.3-.2Z" /></svg></span>
+            </div>
+          </div>
+
+          <div class="tour__cards" aria-hidden="true">
+            <div class="tc tc--0">
+              <div class="tc__head"><span class="tc__ico">↗</span><div><b>Business overview</b><small><span class="tc__dot"></span>Synced just now</small></div></div>
+              <svg class="tc-spark" viewBox="0 0 220 60" preserveAspectRatio="none">
+                <defs><linearGradient id="tcSpark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A8A5E" stop-opacity=".32" /><stop offset="1" stop-color="#2A8A5E" stop-opacity="0" /></linearGradient></defs>
+                <path class="tc-spark__area" d="M0 50 25 42 50 46 75 31 100 35 125 21 150 27 175 13 200 17 220 6V60H0Z" fill="url(#tcSpark)" />
+                <path class="tc-spark__line" d="M0 50 25 42 50 46 75 31 100 35 125 21 150 27 175 13 200 17 220 6" pathLength="1" />
+              </svg>
+              <div class="tc__tags"><span>Inventory</span><span>Sales</span><span>Accounts</span></div>
+            </div>
+
+            <div class="tc tc--1">
+              <div class="tc__head"><span class="tc__ico tc__ico--blue">✓</span><div><b>Sales order approval</b><small>3-layer chain</small></div></div>
+              <div class="tc-chain">
+                <span class="tc-chain__line"><b></b></span>
+                <ol>
+                  <li><i>✓</i><span>Sales manager</span><em>Approved</em></li>
+                  <li><i>✓</i><span>Finance</span><em>Approved</em></li>
+                  <li><i>✓</i><span>Managing director</span><em>Approved</em></li>
+                </ol>
               </div>
-              <div class="browser-actions">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              <p class="tc-toast">✓ Released to dispatch</p>
+            </div>
+
+            <div class="tc tc--2">
+              <div class="tc__head"><span class="tc__ico tc__ico--amber">▦</span><div><b>ERP modules</b><small><span class="tc__dot"></span>Built by me</small></div></div>
+              <div class="tc-mods"><span class="me">Dashboard</span><span class="me">Inventory</span><span class="me">Accounts</span><span class="me">Production</span><span class="me">Assets</span><span class="me">Config</span><span class="me">Approvals</span><span class="me">BRG Connect</span><span class="me">Workspace</span><span>Sales</span><span>Purchase</span><span>HRM</span></div>
+            </div>
+
+            <div class="tc tc--3">
+              <div class="tc-note"><span class="tc__ico">+</span><div><b>New lead captured</b><small>via Facebook · just now</small></div></div>
+              <div class="tc-note"><span class="tc__ico tc__ico--blue">◷</span><div><b>Meeting booked</b><small>Tomorrow, 11:00</small></div></div>
+              <div class="tc-note"><span class="tc__ico tc__ico--violet">▤</span><div><b>Proposal sent</b><small>Moved to Opportunity</small></div></div>
+            </div>
+
+            <div class="tc tc--4">
+              <div class="tc__head"><span class="tc__ico">⏷</span><div><b>Lead conversion</b><small>Stage by stage</small></div></div>
+              <div class="tc-funnel">
+                <div><span>MQL</span><i><b style="--w:100%"></b></i></div>
+                <div><span>Lead / Demo</span><i><b style="--w:62%"></b></i></div>
+                <div><span>Opportunity</span><i><b style="--w:38%"></b></i></div>
+                <div><span>Client</span><i><b style="--w:18%"></b></i></div>
               </div>
             </div>
-            <div class="browser-screen">
-              <img src="images/projects/bridgeone-crm.png" alt="BridgeOne CRM — Enterprise Sales & Lead Pipeline Management" class="project-image">
-            </div>
-          </div>
-          <div class="project-info">
-            <span class="badge badge-role">Enterprise Web App</span>
-            <h3 class="project-title">BridgeOne CRM — Sales Pipeline Platform</h3>
-            <p class="project-description">Full-scale enterprise CRM platform built for Mariners Group featuring lead funnel pipelines, activity tracking, SMS communication, and real-time sales metrics.</p>
-            <div class="project-tags">
-              <span class="tag">Next.js</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Supabase</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Hostinger VPS</span>
-            </div>
-            <div style="margin-top: 1.25rem; display: flex; gap: 0.6rem;">
-              <a href="https://crm.brg1.io/" target="_blank" rel="noopener" class="btn btn-primary" style="flex: 1; padding: 0.55rem 1rem; font-size: 0.85rem; text-align: center; justify-content: center; gap: 0.35rem;">
-                <span>Live Demo</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
-              <a href="pages/projects.html" class="btn btn-secondary" style="padding: 0.55rem 0.9rem; font-size: 0.85rem; text-align: center; justify-content: center;">
-                Details &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
 
-        <!-- Project 2: MOHS Venice City -->
-        <div class="project-card scroll-animate" data-tilt style="animation-delay: 0.1s;">
-          <div class="browser-mockup">
-            <div class="browser-header">
-              <div class="browser-dots">
-                <span class="browser-dot dot-red"></span>
-                <span class="browser-dot dot-yellow"></span>
-                <span class="browser-dot dot-green"></span>
-              </div>
-              <div class="browser-address-bar">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                <span>mohsrealestate.com</span>
-              </div>
-              <div class="browser-actions">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <div class="tc tc--5">
+              <div class="tc__head"><span class="tc__ico tc__ico--violet">◎</span><div><b>Acquisition channels</b><small>By source</small></div></div>
+              <div class="tc-donut">
+                <svg viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="38" pathLength="100" class="tc-donut__track" />
+                  <circle cx="50" cy="50" r="38" pathLength="100" style="--d:44;--o:0;stroke:#E8488A" />
+                  <circle cx="50" cy="50" r="38" pathLength="100" style="--d:14;--o:-44;stroke:#F59E0B" />
+                  <circle cx="50" cy="50" r="38" pathLength="100" style="--d:10;--o:-58;stroke:#10B981" />
+                  <circle cx="50" cy="50" r="38" pathLength="100" style="--d:32;--o:-68;stroke:#94A3B8" />
+                </svg>
+                <ul><li><i style="background:#E8488A"></i>Existing database</li><li><i style="background:#F59E0B"></i>Referral</li><li><i style="background:#10B981"></i>Facebook</li><li><i style="background:#94A3B8"></i>Other sources</li></ul>
               </div>
             </div>
-            <div class="browser-screen">
-              <img src="images/projects/mohs-venice-city.png" alt="MOHS Venice City — Real Estate & Planned Housing Web Portal" class="project-image">
-            </div>
-          </div>
-          <div class="project-info">
-            <span class="badge badge-role">Real Estate Web Portal</span>
-            <h3 class="project-title">MOHS Venice City — Planned Housing Portal</h3>
-            <p class="project-description">Modern digital web portal for MOHS Venice City mega residential housing project under Mariners Group between Uttara and Purbachal, with interactive master plans and booking.</p>
-            <div class="project-tags">
-              <span class="tag">Next.js</span>
-              <span class="tag">React</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Supabase</span>
-              <span class="tag">AWS</span>
-            </div>
-            <div style="margin-top: 1.25rem; display: flex; gap: 0.6rem;">
-              <a href="https://www.mohsrealestate.com/" target="_blank" rel="noopener" class="btn btn-primary" style="flex: 1; padding: 0.55rem 1rem; font-size: 0.85rem; text-align: center; justify-content: center; gap: 0.35rem;">
-                <span>Live Website</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
-              <a href="pages/projects.html" class="btn btn-secondary" style="padding: 0.55rem 0.9rem; font-size: 0.85rem; text-align: center; justify-content: center;">
-                Details &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3: Marine Shadi -->
-        <div class="project-card scroll-animate" data-tilt style="animation-delay: 0.2s;">
-          <div class="browser-mockup">
-            <div class="browser-header">
-              <div class="browser-dots">
-                <span class="browser-dot dot-red"></span>
-                <span class="browser-dot dot-yellow"></span>
-                <span class="browser-dot dot-green"></span>
-              </div>
-              <div class="browser-address-bar">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                <span>marineshadi.com</span>
-              </div>
-              <div class="browser-actions">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </div>
-            </div>
-            <div class="browser-screen">
-              <img src="images/projects/marine-shadi.png" alt="Marine Shadi — Shariah-Compliant Matrimonial Matchmaking Platform" class="project-image">
-            </div>
-          </div>
-          <div class="project-info">
-            <span class="badge badge-role">Full-Stack Web &amp; App</span>
-            <h3 class="project-title">Marine Shadi — Islamic Matrimony Platform</h3>
-            <p class="project-description">Trusted Islamic matrimonial platform featuring strict Shariah privacy, verified member profiles, advanced biodata filtering, guardian workflows, and companion mobile apps.</p>
-            <div class="project-tags">
-              <span class="tag">Next.js</span>
-              <span class="tag">Flutter</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Supabase</span>
-              <span class="tag">Firebase</span>
-            </div>
-            <div style="margin-top: 1.25rem; display: flex; gap: 0.6rem;">
-              <a href="https://www.marineshadi.com/" target="_blank" rel="noopener" class="btn btn-primary" style="flex: 1; padding: 0.55rem 1rem; font-size: 0.85rem; text-align: center; justify-content: center; gap: 0.35rem;">
-                <span>Live Platform</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
-              <a href="pages/projects.html" class="btn btn-secondary" style="padding: 0.55rem 0.9rem; font-size: 0.85rem; text-align: center; justify-content: center;">
-                Details &rarr;
-              </a>
-            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div style="text-align: center; margin-top: 2rem;">
-        <a href="pages/projects.html" class="btn btn-primary">Explore All 8+ Projects &amp; Live Systems</a>
-      </div>
-    </div>
-  </section>
+    <div class="curve-wrap"><div class="curve"></div></div>
+  </main>
 
-  <!-- PUBLICATIONS & RESEARCH SPOTLIGHT -->
-  <section class="section-preview" style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 3rem 0;">
-    <div class="container">
-      <div class="preview-header">
-        <h2 class="preview-title"><span class="animated-gradient-text">Publications & Research</span></h2>
-        <p class="preview-subtitle">Peer-reviewed conference publications and ongoing investigations in deep learning & explainable AI</p>
-      </div>
-
-      <div class="research-grid">
-        <!-- Paper 1 -->
-        <div class="research-card scroll-animate">
-          <span class="badge badge-published">Published Conference Paper</span>
-          <h3 class="research-title">Identifying Factors Behind Late Assignment Submission using ML & ARM</h3>
-          <div class="research-venue">Published in QPAIN2026</div>
-          <ul class="research-points">
-            <li>Analyzed student behavioral patterns using Association Rule Mining (Apriori Algorithm).</li>
-            <li>Applied Machine Learning models including XGBoost and SVM for predictive analysis.</li>
-            <li>Developed a predictive approach achieving approximately 96% accuracy in identifying late submission patterns.</li>
-          </ul>
-        </div>
-
-        <!-- Paper 2 -->
-        <div class="research-card scroll-animate" style="animation-delay: 0.1s;">
-          <span class="badge badge-published">Published Conference Paper</span>
-          <h3 class="research-title">Predictive–Prescriptive Analytics for E-commerce Profit Optimization</h3>
-          <div class="research-venue">Published in ICBISD</div>
-          <ul class="research-points">
-            <li>Developed predictive models using Artificial Neural Networks (ANN), Random Forest, and XGBoost.</li>
-            <li>Applied data-driven optimization techniques for improving e-commerce profitability.</li>
-            <li>Analyzed discount and shipping-related decisions using predictive and prescriptive analytics.</li>
-          </ul>
-        </div>
-
-        <!-- Ongoing Research 1 -->
-        <div class="research-card scroll-animate" style="animation-delay: 0.2s;">
-          <span class="badge badge-ongoing">Ongoing Research</span>
-          <h3 class="research-title">NeuroGAT: 3D CNN-Transformer Hybrid GNN for Alzheimer's Classification</h3>
-          <div class="research-venue">Multimodal Deep Learning & XAI</div>
-          <ul class="research-points">
-            <li>Multimodal framework integrating 3D DenseNet, PyRadiomics, Clinical Data, and Graph Attention Networks (GAT).</li>
-            <li>Utilizing Explainable AI techniques including Grad-CAM, SHAP, and LIME for transparent model interpretability.</li>
-          </ul>
-        </div>
-
-        <!-- Ongoing Research 2 -->
-        <div class="research-card scroll-animate" style="animation-delay: 0.3s;">
-          <span class="badge badge-ongoing">Ongoing Research</span>
-          <h3 class="research-title">Decoding Student Mental Health: Explainable Stacking Ensemble Framework</h3>
-          <div class="research-venue">Early Risk Prediction (Achieved 0.9217 ROC-AUC)</div>
-          <ul class="research-points">
-            <li>Implementing two-level Stacking Ensemble using Logistic Regression, Random Forest, XGBoost, LightGBM, CatBoost.</li>
-            <li>KNN Imputation, SMOTETomek & SHAP validation, achieving 87.22% accuracy, 0.8742 F1-score.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div style="text-align: center; margin-top: 2rem; display: flex; justify-content: center; gap: 0.85rem; flex-wrap: wrap;">
-        <a href="pages/research.html" class="btn btn-primary">Explore All Research &amp; Publications</a>
-        <a href="https://www.researchgate.net/profile/Md-Fuad-Saad" target="_blank" rel="noopener" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 0.5rem; background: #ffffff;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color: #00ccbb;"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.123 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82c0-.095-.047-.142-.14-.142h-3.064c-.094 0-.14.047-.14.141v.956c0 .094.046.14.14.14h1.666c.056 0 .084.03.084.086 0 .36 0 .62-.036.865-.038.244-.1.447-.147.606-.108.385-.348.664-.638.876-.29.212-.738.35-1.227.35-.545 0-.901-.15-1.21-.353-.306-.203-.517-.454-.67-.915a3.136 3.136 0 0 1-.147-.762 17.366 17.367 0 0 1-.034-.656c-.01-.26-.014-.572-.014-.939a26.401 26.403 0 0 1 .014-.938 15.821 15.822 0 0 1 .035-.656 3.19 3.19 0 0 1 .148-.76 1.89 1.89 0 0 1 .742-1.01c.344-.244.593-.352 1.137-.352.508 0 .815.096 1.144.303.33.207.528.492.764.925.047.094.111.118.198.07l1.044-.43c.075-.048.09-.115.042-.199a3.549 3.549 0 0 0-.466-.742 3 3 0 0 0-.679-.607 3.313 3.313 0 0 0-.903-.41A4.068 4.068 0 0 0 19.586 0zM8.217 5.836c-1.69 0-3.036.086-4.297.086-1.146 0-2.291 0-3.007-.029v.831l1.088.2c.744.144 1.174.488 1.174 2.264v11.288c0 1.777-.43 2.12-1.174 2.263l-1.088.2v.832c.773-.029 2.12-.086 3.465-.086 1.29 0 2.951.057 3.667.086v-.831l-1.49-.2c-.773-.115-1.174-.487-1.174-2.264v-4.784c.688.057 1.29.057 2.206.057 1.748 3.123 3.41 5.472 4.355 6.56.86 1.032 2.177 1.691 3.839 1.691.487 0 1.003-.086 1.318-.23v-.744c-1.031 0-2.063-.716-2.808-1.518-1.26-1.376-2.95-3.582-4.355-6.074 2.32-.545 4.04-2.722 4.04-4.9 0-3.208-2.492-4.698-5.758-4.698zm-.515 1.29c2.406 0 3.839 1.26 3.839 3.552 0 2.263-1.547 3.782-4.097 3.782-.974 0-1.404-.03-2.063-.086v-7.19c.66-.059 1.547-.059 2.32-.059z"/></svg>
-          <span>ResearchGate Profile</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS PREVIEW SECTION -->
-  <section class="section-preview" style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 3rem 0;">
-    <div class="container">
-      <div class="preview-header">
-        <h2 class="preview-title"><span class="animated-gradient-text">Core Technical Skills</span></h2>
-        <p class="preview-subtitle">Technical proficiencies across machine learning, data analytics, software development, and research tools</p>
-      </div>
-
-      <div class="tech-matrix-grid">
-        <!-- 1. Languages & Core -->
-        <div class="tech-matrix-card scroll-animate">
-          <div class="tech-matrix-header">
-            <div class="tech-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            </div>
-            <div>
-              <h3 class="tech-matrix-title">Languages &amp; Core</h3>
-              <span class="tech-matrix-subtitle">Logic &amp; computation</span>
-            </div>
-          </div>
-          <div class="tech-pills-wrap">
-            <span class="tech-chip"><span class="chip-dot"></span>Python</span>
-            <span class="tech-chip"><span class="chip-dot"></span>JavaScript (ES6+)</span>
-            <span class="tech-chip"><span class="chip-dot"></span>PHP</span>
-            <span class="tech-chip"><span class="chip-dot"></span>C / C++</span>
-            <span class="tech-chip"><span class="chip-dot"></span>SQL</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Dart</span>
-            <span class="tech-chip"><span class="chip-dot"></span>HTML5 &amp; CSS3</span>
-          </div>
-        </div>
-
-        <!-- 2. Full-Stack & Web Systems -->
-        <div class="tech-matrix-card scroll-animate" style="animation-delay: 0.1s;">
-          <div class="tech-matrix-header">
-            <div class="tech-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-            </div>
-            <div>
-              <h3 class="tech-matrix-title">Full-Stack &amp; Web Systems</h3>
-              <span class="tech-matrix-subtitle">Architecture &amp; services</span>
-            </div>
-          </div>
-          <div class="tech-pills-wrap">
-            <span class="tech-chip"><span class="chip-dot"></span>Next.js</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Node.js</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Flutter (Android &amp; iOS)</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Supabase</span>
-            <span class="tech-chip"><span class="chip-dot"></span>RESTful APIs</span>
-            <span class="tech-chip"><span class="chip-dot"></span>MySQL &amp; Relational DB</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Firebase</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Responsive UI/UX</span>
-          </div>
-        </div>
-
-        <!-- 3. Machine Learning & AI -->
-        <div class="tech-matrix-card scroll-animate" style="animation-delay: 0.2s;">
-          <div class="tech-matrix-header">
-            <div class="tech-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04z"></path><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0 1.32-4.24 2.5 2.5 0 0 0-4.44-2.04z"></path></svg>
-            </div>
-            <div>
-              <h3 class="tech-matrix-title">AI, Deep Learning &amp; XAI</h3>
-              <span class="tech-matrix-subtitle">Models &amp; explainability</span>
-            </div>
-          </div>
-          <div class="tech-pills-wrap">
-            <span class="tech-chip"><span class="chip-dot"></span>PyTorch</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Scikit-Learn</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Explainable AI (SHAP, Grad-CAM++)</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Deep Learning (3D DenseNet)</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Association Rule Mining</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Pandas &amp; NumPy</span>
-          </div>
-        </div>
-
-        <!-- 4. Tools & Engineering Practices -->
-        <div class="tech-matrix-card scroll-animate" style="animation-delay: 0.3s;">
-          <div class="tech-matrix-header">
-            <div class="tech-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-            </div>
-            <div>
-              <h3 class="tech-matrix-title">Cloud, DevOps &amp; Tools</h3>
-              <span class="tech-matrix-subtitle">Deployment &amp; infrastructure</span>
-            </div>
-          </div>
-          <div class="tech-pills-wrap">
-            <span class="tech-chip"><span class="chip-dot"></span>AWS</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Hostinger VPS</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Git &amp; GitHub</span>
-            <span class="tech-chip"><span class="chip-dot"></span>Linux / Bash</span>
-            <span class="tech-chip"><span class="chip-dot"></span>OpenGL Graphics</span>
-            <span class="tech-chip"><span class="chip-dot"></span>VS Code &amp; Debugging</span>
-          </div>
-        </div>
-      </div>
-
-      <div style="text-align: center; margin-top: 2rem;">
-        <a href="pages/skills.html" class="btn btn-primary">View Full Skills Breakdown</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE PREVIEW SECTION -->
-  <section class="section-preview" style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 3rem 0;">
-    <div class="container">
-      <div class="preview-header">
-        <h2 class="preview-title"><span class="animated-gradient-text">Experience &amp; Leadership</span></h2>
-        <p class="preview-subtitle">Full-time software development career, robotics societies, and technical ambassadorship</p>
-      </div>
-
-      <div class="feature-grid">
-        <div class="feature-card scroll-animate" style="border-color: #e2e8f0; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(0, 180, 216, 0.25);">
-          <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem;">
-            <img src="images/mariners-group.png" alt="Mariners Group" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #00b4d8; box-shadow: 0 4px 12px rgba(0, 180, 216, 0.2); flex-shrink: 0;">
-            <div>
-              <span class="badge badge-published" style="margin-bottom: 0.2rem; font-size: 0.7rem; padding: 0.2rem 0.6rem;">Present &bull; Full-time</span>
-              <div style="font-size: 0.85rem; color: #0284c7; font-weight: 600;">Mariners Group &bull; On-site</div>
-            </div>
-          </div>
-          <h3 class="feature-title" style="font-size: 1.3rem;">Junior Software &amp; Web Developer</h3>
-          <p class="feature-description">
-            <strong>Sep 2026 – Present (Mohakhali, Dhaka)</strong> - Developing full-stack platforms and cross-platform apps with <strong>Next.js</strong>, <strong>Node.js</strong>, and <strong>Flutter (Android &amp; Apple iOS)</strong>. Managing <strong>Supabase</strong> &amp; MySQL databases, and deploying cloud services on <strong>AWS &amp; Hostinger VPS</strong>.
-          </p>
-        </div>
-
-        <div class="feature-card scroll-animate" style="animation-delay: 0.1s;">
-          <div class="tech-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
-          </div>
-          <h3 class="feature-title">DIU Robotics Club</h3>
-          <p class="feature-description">
-            <strong>Vice President (Mar 2025 – Mar 2026)</strong> - Assisted in leading club activities, coordinating robotics competitions and workshops, and managing team members.
-          </p>
-        </div>
-
-        <div class="feature-card scroll-animate" style="animation-delay: 0.2s;">
-          <div class="tech-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          </div>
-          <h3 class="feature-title">National &amp; Global Ambassadorship</h3>
-          <p class="feature-description">
-            Representing <strong>Techfest IIT Bombay</strong>, <strong>BUET Robotics Society</strong>, and <strong>ICT Olympiad</strong> to promote competitive technical excellence.
-          </p>
-        </div>
-      </div>
-
-      <div style="text-align: center; margin-top: 2rem;">
-        <a href="pages/experience.html" class="btn btn-primary">View Full Professional Journey</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA SECTION -->
-  <section class="cta-section">
-    <div class="container">
-      <h2 class="cta-title"><span class="animated-gradient-text">Let's Connect & Collaborate</span></h2>
-      <p style="font-size: 1.125rem; color: var(--color-text-secondary); max-width: 600px; margin: 0 auto;">
-        I'm always open to discussing research collaborations, data analytics projects, machine learning applications, or technical innovation opportunities.
-      </p>
-      <div class="cta-buttons">
-        <a href="pages/projects.html" class="btn btn-primary">View My Work</a>
-        <a href="pages/contact.html" class="btn btn-secondary">Get In Touch</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
+  <!--#include footer-->
   <footer class="footer">
     <div class="container">
-      <div class="footer-content">
-        <div style="text-align: center; margin-bottom: 0.25rem;">
-          <div style="font-size: 1.5rem; font-weight: 800; color: #ffffff; letter-spacing: -0.5px;">Md Fuad Hossain Saad</div>
-          <div style="font-size: 0.85rem; color: #38bdf8; font-family: var(--font-code); margin-top: 0.35rem;">
-            Junior Software &amp; Web Developer @ Mariners Group &bull; AI &amp; ML Researcher
-          </div>
+      <div class="footer__top">
+        <h2 class="footer__title"><span class="footer__avatar"><img src="assets/img/fuad-avatar.webp" alt="" loading="lazy" /></span>Let’s work<br>together</h2>
+        <svg class="footer__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 5L5 19M5 8v11h11"/></svg>
+      </div>
+      <div class="footer__line">
+        <a href="contact.html" class="cta-circle magnetic">
+          <span class="magnetic-inner">Get in touch</span>
+          <span class="cta-circle__fill"></span>
+        </a>
+      </div>
+      <div class="footer__pills">
+        <a href="mailto:contactwithfuad@gmail.com" class="pill-btn pill-btn--dark magnetic"><span class="magnetic-inner">contactwithfuad@gmail.com</span><span class="pill-btn__fill"></span></a>
+        <a href="tel:+8801943033803" class="pill-btn pill-btn--dark magnetic"><span class="magnetic-inner">+880 1943-033803</span><span class="pill-btn__fill"></span></a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__info">
+        <div><p class="eyebrow eyebrow--light">Version</p><p>2026 © Edition</p></div>
+        <div><p class="eyebrow eyebrow--light">Local time</p><p class="local-time">--:-- GMT+6</p></div>
+      </div>
+      <div class="footer__socials">
+        <p class="eyebrow eyebrow--light">Socials</p>
+        <div>
+          <a href="https://www.linkedin.com/in/fuadhossainsaad" target="_blank" rel="noopener" class="u-line">LinkedIn</a>
+          <a href="https://www.researchgate.net/profile/Md-Fuad-Saad" target="_blank" rel="noopener" class="u-line">ResearchGate</a>
+          <a href="https://www.instagram.com/fuad_hossain_saad/" target="_blank" rel="noopener" class="u-line">Instagram</a>
+          <a href="cv.html" class="u-line">Resume</a>
         </div>
-
-        <ul class="footer-social">
-          <li><a href="https://github.com/FuadSaad" target="_blank" rel="noopener" class="social-link" aria-label="GitHub" title="GitHub">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-          </a></li>
-          <li><a href="https://www.linkedin.com/in/fuadhossainsaad" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn" title="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-          </a></li>
-          <li><a href="https://www.researchgate.net/profile/Md-Fuad-Saad" target="_blank" rel="noopener" class="social-link" aria-label="ResearchGate" title="ResearchGate Profile">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.123 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82c0-.095-.047-.142-.14-.142h-3.064c-.094 0-.14.047-.14.141v.956c0 .094.046.14.14.14h1.666c.056 0 .084.03.084.086 0 .36 0 .62-.036.865-.038.244-.1.447-.147.606-.108.385-.348.664-.638.876-.29.212-.738.35-1.227.35-.545 0-.901-.15-1.21-.353-.306-.203-.517-.454-.67-.915a3.136 3.136 0 0 1-.147-.762 17.366 17.367 0 0 1-.034-.656c-.01-.26-.014-.572-.014-.939a26.401 26.403 0 0 1 .014-.938 15.821 15.822 0 0 1 .035-.656 3.19 3.19 0 0 1 .148-.76 1.89 1.89 0 0 1 .742-1.01c.344-.244.593-.352 1.137-.352.508 0 .815.096 1.144.303.33.207.528.492.764.925.047.094.111.118.198.07l1.044-.43c.075-.048.09-.115.042-.199a3.549 3.549 0 0 0-.466-.742 3 3 0 0 0-.679-.607 3.313 3.313 0 0 0-.903-.41A4.068 4.068 0 0 0 19.586 0zM8.217 5.836c-1.69 0-3.036.086-4.297.086-1.146 0-2.291 0-3.007-.029v.831l1.088.2c.744.144 1.174.488 1.174 2.264v11.288c0 1.777-.43 2.12-1.174 2.263l-1.088.2v.832c.773-.029 2.12-.086 3.465-.086 1.29 0 2.951.057 3.667.086v-.831l-1.49-.2c-.773-.115-1.174-.487-1.174-2.264v-4.784c.688.057 1.29.057 2.206.057 1.748 3.123 3.41 5.472 4.355 6.56.86 1.032 2.177 1.691 3.839 1.691.487 0 1.003-.086 1.318-.23v-.744c-1.031 0-2.063-.716-2.808-1.518-1.26-1.376-2.95-3.582-4.355-6.074 2.32-.545 4.04-2.722 4.04-4.9 0-3.208-2.492-4.698-5.758-4.698zm-.515 1.29c2.406 0 3.839 1.26 3.839 3.552 0 2.263-1.547 3.782-4.097 3.782-.974 0-1.404-.03-2.063-.086v-7.19c.66-.059 1.547-.059 2.32-.059z"/></svg>
-          </a></li>
-          <li><a href="mailto:contactwithfuad@gmail.com" class="social-link" aria-label="Email" title="Copy Email Address" data-copy-email data-email="contactwithfuad@gmail.com">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-          </a></li>
-        </ul>
-
-        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; font-size: 0.88rem; color: var(--color-text-secondary); margin: 0.5rem 0;">
-          <a href="index.html" style="color: inherit;">Home</a>
-          <a href="pages/about.html" style="color: inherit;">About</a>
-          <a href="pages/skills.html" style="color: inherit;">Skills</a>
-          <a href="pages/projects.html" style="color: inherit;">Projects</a>
-          <a href="pages/research.html" style="color: inherit;">Research</a>
-          <a href="pages/experience.html" style="color: inherit;">Experience</a>
-          <a href="pages/contact.html" style="color: inherit;">Contact</a>
-        </div>
-
-        <p class="footer-text">&copy; 2026 Md Fuad Hossain Saad. All rights reserved. &bull; Engineered with modern web standards.</p>
       </div>
     </div>
   </footer>
+  <!--/include footer-->
 
-  <!-- SCROLL TO TOP BUTTON -->
-  <button class="scroll-to-top" aria-label="Scroll to top">
-    <span>&#8593;</span>
-  </button>
-
-  <!-- Scripts -->
-  <script src="js/tilt-3d.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/home.js"></script>
-
-  <!-- Profile Photo Script -->
-  <script>
-    // Handle profile photo loading
-    const heroProfilePhoto = document.getElementById('heroProfilePhoto');
-
-    if (heroProfilePhoto) {
-      heroProfilePhoto.onerror = function () {
-        // Create canvas fallback if image doesn't load
-        const canvas = document.createElement('canvas');
-        canvas.width = 400;
-        canvas.height = 400;
-        const ctx = canvas.getContext('2d');
-
-        // Clean tech gradient background
-        const gradient = ctx.createLinearGradient(0, 0, 400, 400);
-        gradient.addColorStop(0, '#0284c7');
-        gradient.addColorStop(1, '#0ea5e9');
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, 400, 400);
-
-        // Add initials
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 140px Arial';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('FS', 200, 200);
-
-        this.src = canvas.toDataURL();
-      };
-
-      // Add touch support for mobile
-      heroProfilePhoto.addEventListener('touchstart', function () {
-        this.style.transform = 'scale(1.1) rotate(5deg)';
-      });
-
-      heroProfilePhoto.addEventListener('touchend', function () {
-        this.style.transform = '';
-      });
-    }
-  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
-
 </html>

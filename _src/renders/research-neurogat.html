@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="paper.css"><style>:root { --desk: #E7E3EE; }</style></head>
+<body><div class="desk">
+  <div class="page page--back"></div>
+  <div class="page page--front">
+    <div class="hdr"><span>Manuscript in preparation</span><span>Medical Imaging · Deep Learning</span></div>
+    <h1>NeuroGAT: A 3D CNN-Transformer Hybrid Graph Neural Network for Alzheimer’s Disease Classification</h1>
+    <p class="au">Md. Fuad Hossain Saad</p>
+    <p class="af">Department of Computer Science and Engineering<br>Daffodil International University, Dhaka, Bangladesh</p>
+    <div class="cols">
+      <p class="abs"><span>Abstract</span>—Early and reliable detection of Alzheimer’s disease remains difficult because the changes it causes are spread across many brain regions. NeuroGAT unites a 3D convolutional network for volumetric MRI features, a Transformer for long-range context and a graph attention network that models relationships between brain regions together with clinical data. To keep the model trustworthy for clinical use, its decisions are explained with Grad-CAM, SHAP and LIME.</p>
+      <p class="kw">Index Terms—Alzheimer’s disease, 3D CNN, transformer, graph attention network, explainable AI</p>
+      <div class="fig">
+        <svg viewBox="0 0 200 92">
+          <defs><radialGradient id="b" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#9C9C9C"/><stop offset=".75" stop-color="#6A6A6A"/><stop offset="1" stop-color="#2E2E2E"/></radialGradient>
+            <radialGradient id="h" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE14D"/><stop offset=".45" stop-color="#FF7A1A" stop-opacity=".85"/><stop offset="1" stop-color="#D7263D" stop-opacity="0"/></radialGradient></defs>
+          <rect width="200" height="92" fill="#000"/>
+          <g transform="translate(8 6)"><ellipse cx="38" cy="40" rx="30" ry="37" fill="url(#b)" stroke="#C8C8C8" stroke-width="2"/>
+            <path d="M36 28c-5-2-11 2-11 8s3 8 6 7 3-6 5-8zM40 28c5-2 11 2 11 8s-3 8-6 7-3-6-5-8z" fill="#141414"/>
+            <path d="M38 4v72" stroke="#404040" stroke-width=".8"/></g>
+          <g transform="translate(76 6)"><ellipse cx="38" cy="40" rx="30" ry="37" fill="url(#b)" stroke="#C8C8C8" stroke-width="2"/>
+            <path d="M36 28c-5-2-11 2-11 8s3 8 6 7 3-6 5-8zM40 28c5-2 11 2 11 8s-3 8-6 7-3-6-5-8z" fill="#141414"/>
+            <ellipse cx="24" cy="48" rx="15" ry="12" fill="url(#h)"/><ellipse cx="54" cy="46" rx="11" ry="10" fill="url(#h)" opacity=".8"/></g>
+          <g transform="translate(152 10)" stroke="#9D7BEA" stroke-width=".7"><path d="M6 36 20 12M6 36 20 60M20 12 36 30M20 60 36 30M36 30 42 64M20 60 42 64"/>
+            <g fill="#fff" stroke="#7C4DDB" stroke-width="1.2"><circle cx="6" cy="36" r="3"/><circle cx="20" cy="12" r="3"/><circle cx="20" cy="60" r="3"/><circle cx="42" cy="64" r="3"/></g><circle cx="36" cy="30" r="4" fill="#7C4DDB" stroke="none"/></g>
+          <g font-family="Times New Roman" font-size="5.5" fill="#ddd"><text x="34" y="89">(a)</text><text x="102" y="89">(b)</text><text x="168" y="89">(c)</text></g>
+        </svg>
+        <small>Fig. 1. (a) Axial MRI slice, (b) Grad-CAM attention overlay, (c) brain-region graph used by the attention layer.</small>
+      </div>
+      <h2>I. Introduction</h2>
+      <p>Imaging-only models often miss how regions of the brain change together. Representing those regions as a graph lets the network reason over their relationships while still learning rich local features from the scans.</p>
+      <h2>II. Proposed Method</h2>
+      <p>Each MRI volume passes through a 3D CNN encoder; a Transformer refines the features, which become node embeddings in a region graph. A graph attention network fuses them with clinical variables to classify cognitively normal, mild cognitive impairment and Alzheimer’s cases.</p>
+      <h2>III. Explainability</h2>
+      <p>Grad-CAM highlights the regions the network relies on in each scan, while SHAP and LIME show how clinical variables push a prediction toward one class or another. Together they let clinicians check that the model focuses on medically meaningful areas.</p>
+      <h2>IV. Current Status</h2>
+      <p>The architecture and data pipeline are complete and experiments are in progress. The next stage compares NeuroGAT with imaging-only and graph-only baselines and studies how each component contributes to the final decision.</p>
+    </div>
+  </div>
+  <span class="stamp"><i></i>Ongoing research</span>
+</div></body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .phone { --brand: #0E7A4F; --bg: #F3F6F4; }
+  .phone .scroll { overflow: visible; }
+  .top { position: relative; z-index: 0; flex: none; background: linear-gradient(165deg, #0B5C3C, #0E7A4F 60%, #18935F); color: #fff; padding-bottom: 86px; border-radius: 0 0 30px 30px; }
+  .hello { padding: 14px 22px 0; display: flex; align-items: center; justify-content: space-between; }
+  .hello small { font-size: 13px; opacity: .75; }
+  .hello b { display: block; font-size: 19px; font-weight: 700; margin-top: 2px; letter-spacing: -.02em; }
+  .av { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #F7D9A8, #E9A86A); display: grid; place-items: center; color: #6B3E12; font-weight: 700; font-size: 16px; border: 2px solid rgba(255,255,255,.5); }
+  .bell { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; position: relative; margin-right: 10px; }
+  .bell::after { content: ""; position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #FFC542; border: 2px solid #0E7A4F; }
+  .bal { z-index: 1; margin: -70px 18px 0; background: #fff; border-radius: 24px; padding: 20px 20px 18px; box-shadow: 0 18px 40px -18px rgba(10, 60, 40, .45); position: relative; }
+  .bal small { font-size: 12.5px; color: #7A818B; }
+  .bal h2 { font-size: 31px; font-weight: 800; letter-spacing: -.035em; margin: 4px 0 6px; }
+  .bal h2 span { font-size: 18px; font-weight: 600; color: #7A818B; margin-right: 3px; }
+  .gain { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: #0E7A4F; background: #E3F4EC; padding: 4px 9px; border-radius: 99px; }
+  .bal svg.spark { position: absolute; right: 18px; top: 26px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed #E3E7EA; }
+  .split small { font-size: 11.5px; }
+  .split b { display: block; font-size: 15.5px; margin-top: 2px; }
+  .acts { display: grid; grid-template-columns: repeat(4, 1fr); padding: 20px 18px 4px; }
+  .acts div { display: grid; justify-items: center; gap: 7px; font-size: 12px; font-weight: 500; color: #3A4048; }
+  .acts i { width: 52px; height: 52px; border-radius: 17px; background: #fff; display: grid; place-items: center; color: #0E7A4F; box-shadow: 0 4px 14px -6px rgba(0,0,0,.15); }
+  .sec { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 22px 10px; }
+  .sec h3 { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+  .sec a { font-size: 13px; color: #0E7A4F; font-weight: 600; }
+  .opp { margin: 0 18px 12px; background: #fff; border-radius: 20px; padding: 14px; display: flex; gap: 13px; box-shadow: 0 4px 16px -10px rgba(0,0,0,.18); }
+  .thumb { flex: none; width: 74px; height: 74px; border-radius: 16px; position: relative; overflow: hidden; }
+  .opp .info { flex: 1; min-width: 0; }
+  .opp b { font-size: 14.5px; font-weight: 700; display: block; }
+  .opp small { font-size: 11.5px; }
+  .tags { display: flex; gap: 6px; margin: 7px 0 8px; }
+  .tags span { font-size: 10.5px; font-weight: 600; padding: 3px 7px; border-radius: 7px; background: #F1F3F5; color: #4A5058; }
+  .tags span.g { background: #E3F4EC; color: #0E7A4F; }
+  .prog { height: 6px; border-radius: 99px; background: #EDF0F2; overflow: hidden; }
+  .prog i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #0E7A4F, #2BB673); }
+  .pl { display: flex; justify-content: space-between; font-size: 11px; margin-top: 5px; color: #7A818B; }
+  .pl b { font-size: 11px; color: #15171A; display: inline; }
+</style></head>
+<body>
+<div class="phone">
+  <div class="top">
+    <div class="status" data-color="#fff"></div>
+    <div class="hello">
+      <div><small>Assalamu Alaikum,</small><b>Sadia Rahman</b></div>
+      <div class="row"><span class="bell"><i data-i="bell"></i></span><span class="av">SR</span></div>
+    </div>
+  </div>
+  <div class="scroll">
+    <div class="bal">
+      <small>Total invested</small>
+      <h2><span>৳</span>2,45,000</h2>
+      <span class="gain">▲ ৳18,420 · 7.5%</span>
+      <svg class="spark" width="104" height="44" viewBox="0 0 104 44"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18935F" stop-opacity=".25"/><stop offset="1" stop-color="#18935F" stop-opacity="0"/></linearGradient></defs><path d="M2 36 16 30 28 33 42 22 56 25 70 14 84 17 102 5V44H2Z" fill="url(#g)"/><path d="M2 36 16 30 28 33 42 22 56 25 70 14 84 17 102 5" fill="none" stroke="#18935F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="102" cy="5" r="3.5" fill="#18935F" stroke="#fff" stroke-width="2"/></svg>
+      <div class="split">
+        <div><small class="muted">Active investments</small><b>4 businesses</b></div>
+        <div><small class="muted">Next payout</small><b>15 Dec · ৳6,250</b></div>
+      </div>
+    </div>
+    <div class="acts">
+      <div><i><span data-i="chart"></span></i>Invest</div>
+      <div><i><span data-i="wallet"></span></i>Wallet</div>
+      <div><i><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M17 7.5C17 5.6 14.8 4.5 12 4.5S7 5.6 7 7.5 9 10.5 12 11s5 1.6 5 3.5-2.2 3-5 3-5-1.1-5-3"/></svg></i>Returns</div>
+      <div><i><svg class="ico" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></i>Statement</div>
+    </div>
+    <div class="sec"><h3>Open opportunities</h3><a>See all</a></div>
+    <div class="opp">
+      <div class="thumb" style="background:linear-gradient(160deg,#BFE3C9,#6BBF8A)"><svg width="74" height="74" viewBox="0 0 74 74"><path d="M0 52c14-8 26-6 37-1s24 6 37-2v25H0z" fill="#3E9A5E"/><path d="M0 60c16-6 30-4 44 0s22 3 30 0v14H0z" fill="#2E7D4A"/><rect x="38" y="30" width="22" height="16" fill="#F4EBDD"/><path d="M36 31 49 21l13 10z" fill="#B5482F"/><rect x="45" y="37" width="7" height="9" fill="#8A5A3B"/><circle cx="18" cy="18" r="7" fill="#FFF3B0"/></svg></div>
+      <div class="info"><b>Sylhet Dairy Farm</b><small class="muted">Agriculture · Sylhet</small>
+        <div class="tags"><span class="g">ROI 16–18%</span><span>12 months</span></div>
+        <div class="prog"><i style="width:72%"></i></div>
+        <div class="pl"><span><b>৳36L</b> of ৳50L</span><span>72%</span></div></div>
+    </div>
+    <div class="opp">
+      <div class="thumb" style="background:linear-gradient(160deg,#FCE3C2,#F2B36B)"><svg width="74" height="74" viewBox="0 0 74 74"><rect x="12" y="26" width="50" height="34" rx="3" fill="#FFF8EE"/><path d="M8 28h58l-5-12H13z" fill="#D9643A"/><path d="M8 28h58" stroke="#B44E2B" stroke-width="2"/><rect x="18" y="36" width="16" height="12" rx="2" fill="#F6D7A7"/><rect x="40" y="36" width="16" height="24" rx="2" fill="#C98B55"/><circle cx="26" cy="42" r="3" fill="#C98B55"/></svg></div>
+      <div class="info"><b>Chattogram Bakery Ltd.</b><small class="muted">Food &amp; retail · Chattogram</small>
+        <div class="tags"><span class="g">ROI 14–15%</span><span>18 months</span></div>
+        <div class="prog"><i style="width:41%"></i></div>
+        <div class="pl"><span><b>৳12.3L</b> of ৳30L</span><span>41%</span></div></div>
+    </div>
+    <div class="opp">
+      <div class="thumb" style="background:linear-gradient(160deg,#C9E4F5,#79B6DE)"><svg width="74" height="74" viewBox="0 0 74 74"><path d="M0 46c10-4 18-4 26 0s18 4 26 0 16-4 22 0v28H0z" fill="#4A90C2"/><path d="M0 56c10-4 18-4 26 0s18 4 26 0 16-4 22 0v18H0z" fill="#2F74A8"/><path d="M20 44c6-8 18-8 24 0-6 6-18 6-24 0z" fill="#F2A541"/><path d="M44 44l8-5v10z" fill="#F2A541"/><circle cx="26" cy="43" r="1.6" fill="#333"/></svg></div>
+      <div class="info"><b>Khulna Aqua Fisheries</b><small class="muted">Fisheries · Khulna</small>
+        <div class="tags"><span class="g">ROI 15–17%</span><span>12 months</span></div>
+        <div class="prog"><i style="width:88%"></i></div>
+        <div class="pl"><span><b>৳22L</b> of ৳25L</span><span>88%</span></div></div>
+    </div>
+  </div>
+  <nav class="tabbar"><a class="on" data-t="home">Home</a><a data-t="explore">Explore</a><a data-t="chart">Portfolio</a><a data-t="wallet">Wallet</a><a data-t="user">Profile</a></nav>
+</div>
+<script src="shared.js"></script>
+</body></html>

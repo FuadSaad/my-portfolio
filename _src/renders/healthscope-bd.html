@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .phone { --brand: #0F766E; --bg: #F2F7F6; }
+  .head { padding: 10px 22px 0; display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(140deg, #0F766E, #14B8A6); display: grid; place-items: center; color: #fff; }
+  .brand b { font-size: 18px; font-weight: 800; letter-spacing: -.03em; display: block; }
+  .brand small { font-size: 12px; color: #7A818B; display: flex; align-items: center; gap: 4px; }
+  .round { width: 42px; height: 42px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 4px 14px -6px rgba(0,0,0,.15); }
+  .alert { margin: 16px 22px 0; border-radius: 18px; padding: 13px 14px; background: #FFF4E5; border: 1px solid #FBDDB3; display: flex; gap: 11px; align-items: center; }
+  .alert i { flex: none; width: 36px; height: 36px; border-radius: 11px; background: #F59E0B; color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 800; }
+  .alert b { font-size: 13.5px; display: block; }
+  .alert small { font-size: 11.5px; color: #8A6A3B; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 22px 0; }
+  .stats div { background: #fff; border-radius: 16px; padding: 12px; }
+  .stats small { font-size: 11px; color: #7A818B; display: block; }
+  .stats b { font-size: 19px; font-weight: 800; letter-spacing: -.03em; display: block; margin: 4px 0 2px; }
+  .stats em { font-style: normal; font-size: 11px; font-weight: 700; }
+  .up { color: #DC2626; } .dn { color: #0F766E; }
+  .card { margin: 12px 22px 0; background: #fff; border-radius: 20px; padding: 14px 16px 10px; }
+  .card .row b { font-size: 15px; }
+  .seg { display: flex; background: #F1F4F4; border-radius: 99px; padding: 3px; font-size: 11px; font-weight: 600; }
+  .seg span { padding: 4px 9px; border-radius: 99px; color: #7A818B; }
+  .seg span.on { background: #fff; color: #15171A; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .axis { display: flex; justify-content: space-between; font-size: 10px; color: #9AA0A8; margin-top: 4px; padding: 0 2px; }
+  .ai { margin: 12px 22px 0; border-radius: 20px; padding: 16px; color: #fff; display: flex; align-items: center; gap: 14px;
+    background: radial-gradient(90% 120% at 100% 0%, #2DD4BF 0%, transparent 60%), linear-gradient(140deg, #064E48, #0F766E); }
+  .ai b { font-size: 16px; display: block; letter-spacing: -.02em; }
+  .ai small { font-size: 12px; opacity: .8; display: block; margin-top: 3px; }
+  .ai .btn { flex: none; margin-left: auto; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #0F766E; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+  .list { margin: 12px 22px 0; background: #fff; border-radius: 20px; padding: 4px 14px; }
+  .li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F0F2F2; font-size: 13.5px; }
+  .li:last-child { border-bottom: 0; }
+  .li .pin { width: 30px; height: 30px; border-radius: 10px; background: #E6F4F2; color: #0F766E; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .li b { flex: 1; font-weight: 600; }
+  .li span { font-size: 12px; color: #7A818B; }
+</style></head>
+<body>
+<div class="phone">
+  <div class="status"></div>
+  <div class="scroll">
+    <div class="head">
+      <div class="brand"><span class="logo"><span data-i="pulse"></span></span><div><b>HealthScope</b><small>📍 Dhaka, Bangladesh</small></div></div>
+      <span class="round"><span data-i="bell"></span></span>
+    </div>
+    <div class="alert"><i>!</i><div><b>Dengue reports rising nearby</b><small>Use mosquito nets and remove standing water.</small></div></div>
+    <div class="stats">
+      <div><small>Reports today</small><b>1,284</b><em class="up">▲ 12%</em></div>
+      <div><small>Recovered</small><b>963</b><em class="dn">▲ 8%</em></div>
+      <div><small>Your area</small><b>Medium</b><em style="color:#D97706">Risk</em></div>
+    </div>
+    <div class="card">
+      <div class="row between"><b>Weekly reports</b><span class="seg"><span>Day</span><span class="on">Week</span><span>Month</span></span></div>
+      <svg width="314" height="118" viewBox="0 0 314 118" style="margin-top:8px">
+        <defs><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14B8A6" stop-opacity=".28"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="#EEF1F1"><path d="M0 20H314M0 58H314M0 96H314"/></g>
+        <path d="M4 86C30 80 40 64 56 66s30 10 48-4 32-36 52-32 28 26 50 22 30-34 52-40 30 8 52-2V118H4Z" fill="url(#h)"/>
+        <path d="M4 86C30 80 40 64 56 66s30 10 48-4 32-36 52-32 28 26 50 22 30-34 52-40 30 8 52-2" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M4 100c26-2 40-10 52-8s30 4 48-2 32-12 52-10 28 8 50 6 30-12 52-14 30 2 52-2" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+        <circle cx="258" cy="32" r="5" fill="#0F766E" stroke="#fff" stroke-width="2.5"/>
+        <rect x="222" y="2" width="72" height="22" rx="7" fill="#15171A"/><text x="258" y="17" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter">1,284 cases</text>
+      </svg>
+      <div class="axis"><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+    </div>
+    <div class="ai"><div><b>Check your symptoms</b><small>AI-assisted prediction in under a minute</small></div><span class="btn">→</span></div>
+    <div class="list">
+      <div class="li"><span class="pin">DH</span><b>Dhaka North</b><span>342 reports</span></div>
+      <div class="li"><span class="pin">CT</span><b>Chattogram</b><span>218 reports</span></div>
+    </div>
+  </div>
+  <nav class="tabbar"><a class="on" data-t="home">Home</a><a data-t="pulse">Symptoms</a><a data-t="map">Map</a><a data-t="chart">Reports</a><a data-t="user">Profile</a></nav>
+</div>
+<script src="shared.js"></script>
+</body></html>

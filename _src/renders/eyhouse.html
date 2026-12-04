@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .phone { --brand: #5B47B8; --bg: #F6F5FB; }
+  .head { padding: 10px 22px 0; display: flex; justify-content: space-between; align-items: center; }
+  .head small { font-size: 12.5px; color: #8A8F96; display: block; }
+  .head b { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 4px; letter-spacing: -.02em; }
+  .av { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #C7B8F5, #7C68D8); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .search { margin: 14px 22px 0; display: flex; gap: 10px; }
+  .search div { flex: 1; height: 48px; border-radius: 15px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 14px; color: #9AA0A8; font-size: 14px; box-shadow: 0 4px 14px -8px rgba(0,0,0,.15); }
+  .search span.f { width: 48px; height: 48px; border-radius: 15px; background: #5B47B8; color: #fff; display: grid; place-items: center; }
+  .chips { display: flex; gap: 8px; padding: 12px 22px 0; }
+  .chips span { flex: none; font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: 99px; background: #fff; color: #4A5058; border: 1px solid #ECEAF5; }
+  .chips span.on { background: #5B47B8; color: #fff; border-color: #5B47B8; }
+  .map { position: relative; margin: 14px 22px 0; height: 180px; border-radius: 22px; overflow: hidden; background: #EAF0E6; }
+  .pin { position: absolute; font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 99px; background: #fff; color: #15171A; box-shadow: 0 4px 10px -3px rgba(0,0,0,.3); }
+  .pin.on { background: #5B47B8; color: #fff; }
+  .pin::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: inherit; transform: translateX(-50%) rotate(45deg); z-index: -1; }
+  .me { position: absolute; left: 47%; top: 52%; width: 16px; height: 16px; border-radius: 50%; background: #2563EB; border: 3px solid #fff; box-shadow: 0 0 0 10px rgba(37,99,235,.18); }
+  .sec { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 22px 10px; }
+  .sec h3 { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+  .sec a { font-size: 13px; color: #5B47B8; font-weight: 600; }
+  .home { margin: 0 22px 12px; background: #fff; border-radius: 20px; padding: 10px; display: flex; gap: 12px; box-shadow: 0 4px 16px -10px rgba(0,0,0,.18); }
+  .ph { flex: none; width: 112px; height: 104px; border-radius: 15px; overflow: hidden; position: relative; }
+  .ph .tag { position: absolute; left: 7px; top: 7px; font-size: 9.5px; font-weight: 700; padding: 3px 7px; border-radius: 99px; background: rgba(255,255,255,.92); color: #5B47B8; }
+  .in { flex: 1; min-width: 0; padding: 3px 0; }
+  .in .row b { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+  .in .row b small { font-size: 11.5px; color: #8A8F96; font-weight: 500; }
+  .in .t { font-size: 13.5px; font-weight: 600; margin-top: 3px; }
+  .in .a { font-size: 11.5px; color: #8A8F96; margin-top: 2px; }
+  .facts { display: flex; gap: 10px; margin-top: 9px; font-size: 11.5px; color: #4A5058; }
+  .facts span { display: flex; align-items: center; gap: 4px; }
+  .facts i { width: 6px; height: 6px; border-radius: 2px; background: #C7B8F5; }
+</style></head>
+<body>
+<div class="phone">
+  <div class="status"></div>
+  <div class="scroll">
+    <div class="head"><div><small>Your location</small><b>Dhanmondi, Dhaka ▾</b></div><span class="av">NA</span></div>
+    <div class="search"><div><span data-i="search"></span>Search area, building…</div><span class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span></div>
+    <div class="chips"><span class="on">Rent</span><span>Buy</span><span>2+ beds</span><span>৳15k–৳35k</span><span>Family</span></div>
+    <div class="map">
+      <svg width="346" height="180" viewBox="0 0 346 180">
+        <rect width="346" height="180" fill="#EAF0E6"/>
+        <path d="M250 0c10 40 40 60 96 70V0z" fill="#CFE3F5"/>
+        <rect x="20" y="104" width="70" height="50" rx="8" fill="#D6E8CF"/>
+        <g stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"><path d="M-10 60 360 30"/><path d="M120 -10 150 190"/><path d="M-10 140 360 120"/><path d="M240 -10 230 190"/></g>
+        <g stroke="#fff" stroke-width="5" fill="none"><path d="M40 0 60 180M-10 96 360 80M300 0 310 180"/></g>
+        <g stroke="#F6D58E" stroke-width="7" fill="none" stroke-linecap="round"><path d="M-10 60 360 30"/></g>
+      </svg>
+      <span class="pin" style="left:22px;top:28px">৳22k</span>
+      <span class="pin on" style="left:170px;top:64px">৳28k</span>
+      <span class="pin" style="left:262px;top:96px">৳35k</span>
+      <span class="pin" style="left:84px;top:116px">৳18k</span>
+      <span class="me"></span>
+    </div>
+    <div class="sec"><h3>Nearby homes</h3><a>Map view</a></div>
+    <div class="home">
+      <div class="ph"><svg width="112" height="104" viewBox="0 0 112 104"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD8F2"/><stop offset="1" stop-color="#E9F1F8"/></linearGradient></defs><rect width="112" height="104" fill="url(#s1)"/><rect x="18" y="26" width="60" height="78" fill="#E8DCCB"/><rect x="78" y="44" width="30" height="60" fill="#D3C3AC"/><g fill="#7A9CC0"><rect x="26" y="34" width="12" height="10"/><rect x="44" y="34" width="12" height="10"/><rect x="62" y="34" width="10" height="10"/><rect x="26" y="52" width="12" height="10"/><rect x="44" y="52" width="12" height="10"/><rect x="62" y="52" width="10" height="10"/><rect x="26" y="70" width="12" height="10"/><rect x="44" y="70" width="12" height="10"/><rect x="84" y="52" width="8" height="8"/><rect x="96" y="52" width="8" height="8"/><rect x="84" y="68" width="8" height="8"/><rect x="96" y="68" width="8" height="8"/></g><rect x="56" y="84" width="12" height="20" fill="#8A6A4A"/><ellipse cx="10" cy="98" rx="14" ry="12" fill="#5E9C5A"/><ellipse cx="104" cy="100" rx="12" ry="9" fill="#6FAE65"/></svg><span class="tag">Verified</span></div>
+      <div class="in"><div class="row between"><b>৳28,000 <small>/month</small></b><span style="color:#E5484D;font-size:18px">♥</span></div>
+        <div class="t">Lake View Residence</div><div class="a">Road 8/A, Dhanmondi</div>
+        <div class="facts"><span><i></i>3 beds</span><span><i></i>2 baths</span><span><i></i>1,350 ft²</span></div></div>
+    </div>
+    <div class="home">
+      <div class="ph"><svg width="112" height="104" viewBox="0 0 112 104"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5D6B8"/><stop offset="1" stop-color="#FBEBDC"/></linearGradient></defs><rect width="112" height="104" fill="url(#s2)"/><rect x="10" y="40" width="92" height="64" fill="#F4F1EC"/><path d="M4 42h104l-10-14H14z" fill="#9B5B3C"/><g fill="#86A9C9"><rect x="18" y="52" width="16" height="14" rx="2"/><rect x="40" y="52" width="16" height="14" rx="2"/><rect x="78" y="52" width="16" height="14" rx="2"/><rect x="18" y="76" width="16" height="14" rx="2"/><rect x="78" y="76" width="16" height="14" rx="2"/></g><rect x="44" y="76" width="22" height="28" fill="#6E4A30"/><ellipse cx="104" cy="100" rx="12" ry="10" fill="#6FAE65"/></svg><span class="tag">New</span></div>
+      <div class="in"><div class="row between"><b>৳22,000 <small>/month</small></b><span style="color:#C9CDD3;font-size:18px">♥</span></div>
+        <div class="t">Green Nest Apartment</div><div class="a">Road 12, Dhanmondi</div>
+        <div class="facts"><span><i></i>2 beds</span><span><i></i>2 baths</span><span><i></i>1,050 ft²</span></div></div>
+    </div>
+  </div>
+  <nav class="tabbar"><a class="on" data-t="explore">Explore</a><a data-t="heart">Saved</a><a data-t="map">Map</a><a data-t="chat">Messages<span class="dot">2</span></a><a data-t="user">Profile</a></nav>
+</div>
+<script src="shared.js"></script>
+</body></html>

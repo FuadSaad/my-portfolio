@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  body { background: #F3F8F7; zoom: 1.1; }
+  .nav { height: 76px; display: flex; align-items: center; padding: 0 64px; background: #fff; border-bottom: 1px solid #E5EEEC; }
+  .lg { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.03em; }
+  .lg i { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(140deg, #0F766E, #14B8A6); display: grid; place-items: center; color: #fff; }
+  .links { display: flex; gap: 34px; margin-left: 70px; font-size: 15px; font-weight: 500; color: #5B636B; }
+  .links a.on { color: #0F766E; font-weight: 600; }
+  .nav .r { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+  .nav .r span.bt { padding: 10px 18px; border-radius: 11px; background: #E6F4F2; color: #0F766E; font-weight: 600; font-size: 14px; }
+  .nav .r i { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #FCD9B8, #F0A868); display: grid; place-items: center; font-style: normal; font-weight: 700; color: #7A4012; }
+  .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; padding: 44px 64px 0; }
+  .eyb { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #0F766E; background: #E1F2EF; padding: 6px 12px; border-radius: 99px; }
+  h1 { font-size: 52px; font-weight: 800; letter-spacing: -.045em; line-height: 1.04; margin: 18px 0 12px; }
+  h1 em { font-style: normal; color: #0F766E; }
+  .lead { font-size: 17px; color: #5B636B; line-height: 1.55; max-width: 560px; }
+  .form { margin-top: 28px; background: #fff; border-radius: 22px; padding: 24px; box-shadow: 0 20px 50px -30px rgba(15,118,110,.45); border: 1px solid #E5EEEC; }
+  .form label { font-size: 13px; font-weight: 600; color: #5B636B; display: block; margin-bottom: 10px; }
+  .field { min-height: 56px; border-radius: 14px; border: 2px solid #14B8A6; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; box-shadow: 0 0 0 4px rgba(20,184,166,.12); }
+  .tag { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 10px; background: #0F766E; color: #fff; font-size: 13.5px; font-weight: 600; }
+  .tag b { opacity: .7; font-weight: 500; }
+  .field .ph { color: #9AA0A8; font-size: 14.5px; margin-left: 4px; border-left: 2px solid #0F766E; padding-left: 4px; }
+  .sugg { display: flex; gap: 8px; margin-top: 12px; font-size: 13px; color: #7A818B; align-items: center; flex-wrap: wrap; }
+  .sugg span { padding: 6px 11px; border-radius: 99px; border: 1px solid #DCE6E4; color: #3A4048; }
+  .two { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 12px; margin-top: 18px; align-items: end; }
+  .sel { height: 50px; border-radius: 12px; border: 1px solid #DCE6E4; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 14px; font-weight: 500; }
+  .go { height: 50px; border-radius: 12px; background: #0F766E; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+  .res { background: #fff; border-radius: 24px; padding: 26px; border: 1px solid #E5EEEC; box-shadow: 0 30px 60px -36px rgba(0,0,0,.35); }
+  .res .h { display: flex; justify-content: space-between; align-items: center; }
+  .res .h b { font-size: 19px; letter-spacing: -.02em; }
+  .res .h span { font-size: 12px; color: #7A818B; }
+  .cond { margin-top: 18px; display: grid; gap: 14px; }
+  .c { border: 1px solid #EDF1F0; border-radius: 16px; padding: 14px 16px; }
+  .c.top { border-color: #FBD38D; background: #FFFAF0; }
+  .c .row b { font-size: 15.5px; }
+  .c .row span { font-size: 13px; font-weight: 700; }
+  .c small { font-size: 12.5px; color: #7A818B; display: block; margin: 3px 0 10px; }
+  .bar { height: 8px; border-radius: 99px; background: #EEF2F1; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 99px; }
+  .adv { margin-top: 16px; display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #E1F2EF; color: #0B4F49; font-size: 13.5px; line-height: 1.45; }
+  .adv i { flex: none; width: 30px; height: 30px; border-radius: 9px; background: #0F766E; color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 800; }
+  .disc { font-size: 11.5px; color: #9AA0A8; margin-top: 12px; }
+  .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 26px 64px 0; }
+  .tip { background: #fff; border-radius: 18px; padding: 18px; border: 1px solid #E5EEEC; display: flex; gap: 14px; align-items: center; }
+  .tip i { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-style: normal; font-size: 22px; }
+  .tip b { display: block; font-size: 15px; } .tip small { font-size: 12.5px; color: #7A818B; }
+</style></head>
+<body>
+  <header class="nav">
+    <span class="lg"><i><span data-i="pulse"></span></i>HealthScope</span>
+    <nav class="links"><a>Home</a><a class="on">Symptom checker</a><a>Reports</a><a>Health tips</a><a>Doctors</a></nav>
+    <div class="r"><span class="bt">Report a case</span><i>MF</i></div>
+  </header>
+  <section class="wrap">
+    <div>
+      <span class="eyb">● Symptom checker</span>
+      <h1>How are you <em>feeling</em> today?</h1>
+      <p class="lead">Tell us your symptoms and how long you've had them. We'll suggest possible conditions and when to see a doctor.</p>
+      <div class="form">
+        <label>Your symptoms</label>
+        <div class="field"><span class="tag">Fever <b>×</b></span><span class="tag">Headache <b>×</b></span><span class="tag">Body ache <b>×</b></span><span class="tag">Joint pain <b>×</b></span><span class="ph">Add a symptom…</span></div>
+        <div class="sugg">Common: <span>+ Rash</span><span>+ Nausea</span><span>+ Fatigue</span><span>+ Cough</span></div>
+        <div class="two">
+          <div><label>How long?</label><div class="sel">3 days <span>▾</span></div></div>
+          <div><label>Age group</label><div class="sel">18 – 30 <span>▾</span></div></div>
+          <span class="go">Check symptoms →</span>
+        </div>
+      </div>
+    </div>
+    <div class="res">
+      <div class="h"><b>Possible conditions</b><span>Based on 4 symptoms</span></div>
+      <div class="cond">
+        <div class="c top"><div class="row between"><b>Dengue fever</b><span style="color:#C2410C">High match · 72%</span></div><small>Fever, headache, joint and body pain are common signs.</small><div class="bar"><i style="width:72%;background:linear-gradient(90deg,#F59E0B,#EA580C)"></i></div></div>
+        <div class="c"><div class="row between"><b>Viral fever</b><span style="color:#0F766E">54%</span></div><small>Usually improves with rest and fluids in 3–5 days.</small><div class="bar"><i style="width:54%;background:#14B8A6"></i></div></div>
+        <div class="c"><div class="row between"><b>Chikungunya</b><span style="color:#0F766E">38%</span></div><small>Strong joint pain is the key difference.</small><div class="bar"><i style="width:38%;background:#5EEAD4"></i></div></div>
+      </div>
+      <div class="adv"><i>!</i><div><b>See a doctor soon.</b> A fever lasting more than 2–3 days with body aches should be checked with a blood test.</div></div>
+      <p class="disc">HealthScope gives guidance only and is not a medical diagnosis.</p>
+    </div>
+  </section>
+  <section class="tips">
+    <div class="tip"><i style="background:#E1F2EF">💧</i><div><b>Stay hydrated</b><small>2–3 litres of water a day during fever</small></div></div>
+    <div class="tip"><i style="background:#FFF4E5">🦟</i><div><b>Dengue season</b><small>Cases rising in Dhaka this month</small></div></div>
+    <div class="tip"><i style="background:#EEF2FF">🏥</i><div><b>Find a hospital</b><small>12 hospitals within 5 km</small></div></div>
+  </section>
+<script src="shared.js"></script>
+</body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="paper.css"><style>:root { --desk: #E4E7EE; }</style></head>
+<body><div class="desk">
+  <div class="page page--back"></div>
+  <div class="page page--front">
+    <div class="hdr"><span>QPAIN 2026</span><span>Machine Learning · Education Analytics</span></div>
+    <h1>Identifying Factors Behind Late Assignment Submission using Machine Learning and Association Rule Mining</h1>
+    <p class="au">Md. Fuad Hossain Saad</p>
+    <p class="af">Department of Computer Science and Engineering<br>Daffodil International University, Dhaka, Bangladesh</p>
+    <div class="cols">
+      <p class="abs"><span>Abstract</span>—Late submission of assignments affects learning outcomes and course planning. This study analyses student behaviour data to find the factors that lead to late submissions. Machine learning classifiers, including XGBoost and Support Vector Machines, are trained to predict whether an assignment will be submitted late, and association rule mining is used to uncover the combinations of conditions that most often appear together with late work. The findings point to practical, data-driven steps that instructors can take to support students earlier.</p>
+      <p class="kw">Index Terms—late submission, educational data mining, XGBoost, SVM, association rule mining</p>
+      <h2>I. Introduction</h2>
+      <p>Assignments are a core part of continuous assessment, yet a share of students regularly submit after the deadline. Understanding why this happens is the first step toward reducing it, and student activity records make it possible to study the question with data rather than assumptions.</p>
+      <div class="fig">
+        <svg viewBox="0 0 200 104">
+          <g font-family="Times New Roman" font-size="6.5" fill="#222">
+            <text x="4" y="14">Prior late submissions</text><text x="4" y="30">Weekly workload</text><text x="4" y="46">Time to deadline</text><text x="4" y="62">Attendance</text><text x="4" y="78">Study hours</text><text x="4" y="94">Commute time</text>
+          </g>
+          <g fill="#2F3B8C"><rect x="78" y="8" width="112" height="8"/><rect x="78" y="24" width="92" height="8"/><rect x="78" y="40" width="74" height="8"/></g>
+          <g fill="#8E9BD6"><rect x="78" y="56" width="54" height="8"/><rect x="78" y="72" width="40" height="8"/><rect x="78" y="88" width="24" height="8"/></g>
+          <path d="M78 4V100" stroke="#333" stroke-width=".6"/>
+        </svg>
+        <small>Fig. 1. Relative feature importance from the XGBoost model.</small>
+      </div>
+      <h2>II. Methodology</h2>
+      <p>Records were cleaned, encoded and split into training and test sets. XGBoost and SVM classifiers were tuned with cross-validation, while the Apriori algorithm generated association rules filtered by support, confidence and lift to keep only meaningful patterns.</p>
+      <p>The rules complement the classifiers: the models estimate the risk of a late submission, and the rules explain which conditions tend to occur together with it.</p>
+      <h2>III. Results and Discussion</h2>
+      <p>Both classifiers separate on-time and late submissions well, with XGBoost giving the most stable results across folds. Past submission behaviour and workload carry the most weight, which matches what instructors observe in practice.</p>
+      <p>The strongest rules link a heavy weekly workload with a short gap before the deadline. Students who already submitted late once are also far more likely to do so again, suggesting that early reminders for this group could have the biggest effect.</p>
+      <h2>IV. Conclusion</h2>
+      <p>Combining prediction with rule mining gives both a warning signal and an explanation. Future work will test the approach across more courses and add real-time alerts inside the learning management system.</p>
+    </div>
+  </div>
+  <span class="stamp">Published · QPAIN 2026</span>
+</div></body></html>

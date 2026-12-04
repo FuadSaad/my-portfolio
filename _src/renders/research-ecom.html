@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="paper.css"><style>:root { --desk: #E3ECE6; }</style></head>
+<body><div class="desk">
+  <div class="page page--back"></div>
+  <div class="page page--front">
+    <div class="hdr"><span>ICBISD</span><span>Business Intelligence · Analytics</span></div>
+    <h1>Predictive-Prescriptive Analytics for E-commerce Profit Optimization</h1>
+    <p class="au">Md. Fuad Hossain Saad</p>
+    <p class="af">Department of Computer Science and Engineering<br>Daffodil International University, Dhaka, Bangladesh</p>
+    <div class="cols">
+      <p class="abs"><span>Abstract</span>—Online retailers make daily decisions on discounts and shipping without knowing how those choices change profit. This paper combines predictive and prescriptive analytics: an Artificial Neural Network, Random Forest and XGBoost are compared for forecasting order-level profit, and the best model is then used inside a data-driven optimisation step that recommends discount and shipping settings. The approach turns historical sales data into concrete actions that improve profitability.</p>
+      <p class="kw">Index Terms—e-commerce, profit prediction, prescriptive analytics, ANN, random forest, XGBoost</p>
+      <h2>I. Introduction</h2>
+      <p>Predictive models tell a business what is likely to happen; prescriptive analytics goes one step further and suggests what to do about it. Joining the two gives managers decisions they can act on.</p>
+      <div class="fig">
+        <svg viewBox="0 0 200 100">
+          <g stroke="#E2E2E2" stroke-width=".5"><path d="M18 20H196M18 45H196M18 70H196"/></g>
+          <path d="M18 8V92H196" fill="none" stroke="#333" stroke-width=".7"/>
+          <path d="M18 80C38 76 52 70 70 66s30-8 46-14" fill="none" stroke="#555" stroke-width="1.4"/>
+          <path d="M116 52C140 46 160 44 196 34" fill="none" stroke="#2E7D4F" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <path d="M116 52C140 38 162 30 196 16" fill="none" stroke="#C47F00" stroke-width="1.6"/>
+          <path d="M116 6V92" stroke="#999" stroke-width=".5" stroke-dasharray="2 2"/>
+          <g font-family="Times New Roman" font-size="6" fill="#222"><text x="22" y="16">Profit</text><text x="150" y="98">Time</text>
+            <text x="150" y="52" fill="#2E7D4F">predicted</text><text x="150" y="26" fill="#C47F00">optimised</text></g>
+        </svg>
+        <small>Fig. 1. Forecast profit before and after applying the prescriptive step.</small>
+      </div>
+      <table class="tbl"><caption>Table I. Models used in each stage</caption>
+        <tr><th>Stage</th><th>Method</th><th>Output</th></tr>
+        <tr><td>Predict</td><td>ANN, RF, XGBoost</td><td>Order profit</td></tr>
+        <tr><td>Prescribe</td><td>Optimisation</td><td>Discount, shipping</td></tr></table>
+      <h2>II. Proposed Framework</h2>
+      <p>Sales records are cleaned and enriched with derived features. Each model is tuned and compared on held-out data, and the strongest predictor feeds the optimisation stage that searches for the settings with the highest expected profit.</p>
+      <h2>III. Results and Discussion</h2>
+      <p>The ensemble models follow the profit pattern closely, and the tuned predictor is accurate enough to drive the optimisation step. Recommended discounts are more selective than a flat policy, protecting margin on products that already sell well.</p>
+      <p>Shipping settings matter as much as price: the prescriptive step finds combinations that keep customers while reducing loss-making orders.</p>
+      <h2>IV. Conclusion</h2>
+      <p>Linking prediction with prescription turns sales data into decisions a manager can apply directly. Next steps include live testing and adding inventory constraints.</p>
+    </div>
+  </div>
+  <span class="stamp">Published · ICBISD</span>
+</div></body></html>
