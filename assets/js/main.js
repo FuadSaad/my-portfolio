@@ -638,10 +638,34 @@
   });
 
   /* ---------- Sliding tile rows ---------- */
+  // both rows loop forever in opposite directions so every project passes by;
+  // scrolling speeds them up, hovering slows them right down so a tile can be clicked
   if ($(".slides")) {
-    const st = { trigger: ".slides", start: "top bottom", end: "bottom top", scrub: true };
-    gsap.fromTo(".slides__row--1", { x: 0 }, { x: () => -window.innerWidth * .12, ease: "none", scrollTrigger: st, invalidateOnRefresh: true });
-    gsap.fromTo(".slides__row--2", { x: () => -window.innerWidth * .06 }, { x: () => window.innerWidth * .08, ease: "none", scrollTrigger: { ...st }, invalidateOnRefresh: true });
+    const flow = { boost: 0 };
+    ScrollTrigger.create({ trigger: ".slides", start: "top bottom", end: "bottom top",
+      onUpdate: (self) => { flow.boost = Math.min(8, Math.abs(self.getVelocity()) / 350); } });
+    $$(".slides__row").forEach((row, r) => {
+      const tiles = $$(".tile", row);
+      tiles.forEach((t) => { const c = t.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; row.appendChild(c); });
+      if (reduceMotion) return;
+      const dir = r % 2 ? 1 : -1;
+      const state = { hover: 1 };
+      let period = 0, x = 0;
+      const measure = () => { period = row.children[tiles.length].offsetLeft - row.children[0].offsetLeft; };
+      measure();
+      x = dir > 0 ? -period * .5 : 0;
+      window.addEventListener("resize", measure);
+      row.addEventListener("mouseenter", () => gsap.to(state, { hover: .12, duration: .6, ease: "power2.out" }));
+      row.addEventListener("mouseleave", () => gsap.to(state, { hover: 1, duration: .8, ease: "power2.out" }));
+      gsap.ticker.add((time, dt) => {
+        const base = window.innerWidth < 700 ? 38 : 70;          // px per second
+        x += dir * base * (1 + flow.boost) * state.hover * (dt / 1000);
+        if (x <= -period) x += period;
+        if (x > 0) x -= period;
+        gsap.set(row, { x });
+      });
+    });
+    gsap.ticker.add(() => { flow.boost *= .94; });
   }
 
   /* ---------- Featured showcase: screens rise in 3D, chips pop, stage tilts ---------- */

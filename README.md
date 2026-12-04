@@ -29,6 +29,15 @@ in `FORM_ENDPOINT` (top of the contact section in `assets/js/main.js`) to keep t
 If sending ever fails, the form opens the visitor's email app instead. Inside the claude.ai preview
 link the page can't reach other sites, so there the form copies the message for the visitor.
 
+## Search (Google) setup
+Every page has its own title, description, canonical URL and share card (`assets/img/og.jpg`);
+the home page carries Person + WebSite structured data with name variants (Fuad Hossain Saad,
+Fuad Hossain, Md. Fuad Hossain Saad). Page titles/descriptions for subpages live in `_src/build.py`.
+To get indexed quickly: add the site in Google Search Console, verify it (paste the
+`google-site-verification` meta tag in `index.html` where the comment marks it, then run `python _src/build.py`),
+submit `https://md-fuad-hossain-saad.vercel.app/sitemap.xml`, and use *URL Inspection → Request indexing*.
+Link the site from LinkedIn, GitHub, ResearchGate and Instagram profiles.
+
 ## Project screenshots
 Real homepage screenshots live in `assets/img/work/`. A project shows its screenshot when it has
 `img:` in `assets/js/projects.js`; projects without one use the CSS mockup.
