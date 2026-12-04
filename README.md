@@ -12,7 +12,9 @@ then open http://localhost:5500
   then run `python _src/build.py` — it rebuilds those pages with the shared header, menu, drawer and footer from `index.html`.
 - **Projects** (title, description, highlights, stack, live link, mockup colour): `assets/js/projects.js` —
   one place feeds the hover previews, tiles, work grid and the project drawer. Deep links work: `work.html#erp`.
-- **Resume PDF**: open `cv.html` → *Download PDF* → choose *Save as PDF* (print styles give a clean A4 layout).
+- **Resume PDF**: the *Download PDF* button serves `assets/Md_Fuad_Hossain_Saad_CV.pdf`. After editing
+  `_src/cv.body.html`, run `python _src/build.py`, start `python -m http.server 5500`, then
+  `python _src/make_pdf.py` to regenerate the A4 PDF (links stay clickable).
 - Styles: `assets/css/style.css` · Interactions: `assets/js/main.js` · Images: `assets/img/`
 - After changing CSS/JS, bump the `?v=` number on the three asset links at the top/bottom of `index.html`
   and run `python _src/build.py`, so visitors' browsers fetch the new files instead of a cached copy.
