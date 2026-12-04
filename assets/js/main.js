@@ -639,7 +639,7 @@
 
   /* ---------- Sliding tile rows ---------- */
   // both rows loop forever in opposite directions so every project passes by;
-  // scrolling speeds them up, hovering slows them right down so a tile can be clicked
+  // scrolling speeds them up, hovering slows them a little so a tile is easy to click
   if ($(".slides")) {
     const flow = { boost: 0 };
     ScrollTrigger.create({ trigger: ".slides", start: "top bottom", end: "bottom top",
@@ -655,7 +655,8 @@
       measure();
       x = dir > 0 ? -period * .5 : 0;
       window.addEventListener("resize", measure);
-      row.addEventListener("mouseenter", () => gsap.to(state, { hover: .12, duration: .6, ease: "power2.out" }));
+      // the rows span the whole width, so the mouse is often over one: only ease off a little
+      row.addEventListener("mouseenter", () => gsap.to(state, { hover: .45, duration: .6, ease: "power2.out" }));
       row.addEventListener("mouseleave", () => gsap.to(state, { hover: 1, duration: .8, ease: "power2.out" }));
       gsap.ticker.add((time, dt) => {
         const base = window.innerWidth < 700 ? 38 : 70;          // px per second

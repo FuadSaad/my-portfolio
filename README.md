@@ -14,6 +14,8 @@ then open http://localhost:5500
   one place feeds the hover previews, tiles, work grid and the project drawer. Deep links work: `work.html#erp`.
 - **Resume PDF**: open `cv.html` → *Download PDF* → choose *Save as PDF* (print styles give a clean A4 layout).
 - Styles: `assets/css/style.css` · Interactions: `assets/js/main.js` · Images: `assets/img/`
+- After changing CSS/JS, bump the `?v=` number on the three asset links at the top/bottom of `index.html`
+  and run `python _src/build.py`, so visitors' browsers fetch the new files instead of a cached copy.
 
 ## Deploy (Vercel)
 Upload the folder (or push to GitHub and import in Vercel). No framework / build command needed.
