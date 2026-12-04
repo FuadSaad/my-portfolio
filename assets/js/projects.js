@@ -134,6 +134,98 @@ window.PROJECTS = {
   },
 };
 
+/* ---------- Extra detail shown in the project drawer ----------
+   overview: a longer description · features: what the product does · platform / status: "at a glance" facts */
+const PROJECT_DETAILS = {
+  erp: {
+    platform: "Web application", status: "Live · in daily use",
+    overview: "BridgeOne ERP runs Mariners Group’s day-to-day operations in one system with a single login and one database. I built every module except Sales, Purchase, HRM and RTM.",
+    features: [
+      "Live dashboard with KPI cards (inventory value, units dispatched, sales target, retail margin), pending approvals and alerts",
+      "Inventory with stock movements and inventory value by category",
+      "Accounts and Production workflows",
+      "Asset Management and system Configuration",
+      "Multilayer Approval engine that routes documents such as sales orders through approval chains",
+      "BRG Connect and a personal My Workspace for every user",
+    ],
+  },
+  crm: {
+    platform: "Web application", status: "Live · in daily use",
+    overview: "BridgeOne CRM tracks every lead from first contact to won deal, with team and personal views for business-development staff.",
+    features: [
+      "Dashboard with suspect pool, active leads, meetings booked, pipeline value and won deals",
+      "Lead conversion funnel: MQL → Lead/Demo → Opportunity → Client, with time spent in each stage",
+      "Lead acquisition channels broken down by source",
+      "Daily activity and task pipeline: completed, scheduled, pending and upcoming calls",
+      "Team view and My view with team filters",
+    ],
+  },
+  pos: {
+    platform: "Retail point of sale", status: "Internal system",
+    overview: "BridgeOne POS brings retail checkout and store management into the same BridgeOne platform as the ERP and CRM.",
+  },
+  "biniyog-app": {
+    platform: "Android · Google Play", status: "Published",
+    overview: "The mobile app of Biniyog Club, a direct-investment platform where people invest in vetted Bangladeshi businesses.",
+    features: ["Investment platform on the investor’s phone", "Works alongside the Biniyog Club website (biniyogclub.com)", "Built end-to-end in Flutter and Dart"],
+  },
+  ondeen: {
+    platform: "Android · Google Play", status: "Published",
+    overview: "A client mobile application built with React Native from a single cross-platform codebase.",
+    features: ["Event listings for the client’s users", "Cross-platform React Native codebase", "Published on Google Play"],
+  },
+  bridgeone: { platform: "Website", status: "Live",
+    features: ["Product pages for the ERP, CRM and custom software", "Solutions overview", "Demo booking"] },
+  mariners: { platform: "Website", status: "Live",
+    features: ["Business verticals and group companies", "Media centre", "Careers"] },
+  marineshadi: { platform: "Web platform", status: "Live",
+    features: ["Biodata search by age, district and education", "Privacy-focused matchmaking"] },
+  "biniyog-web": { platform: "Web platform", status: "Live",
+    features: ["Invest directly in vetted Bangladeshi businesses", "Companion to the Biniyog Club mobile app"] },
+  mohs: { platform: "Website", status: "Live",
+    features: ["Properties and projects", "Location maps", "Site-visit booking"] },
+  sukherhat: { platform: "E-commerce website", status: "Live",
+    features: ["Product categories", "Cart and order tracking", "Cash-on-delivery checkout"] },
+  pantoa: { platform: "Website", status: "Live",
+    features: ["Online shop", "Menu", "Franchise pages"] },
+  "healthscope-bd": {
+    platform: "Mobile app (Flutter)", status: "Academic project",
+    overview: "An AI-powered epidemic tracker and health companion that predicts likely conditions from symptoms and shows how disease is spreading.",
+    features: [
+      "AI-based symptom prediction and epidemic tracking",
+      "Firebase Authentication and Cloud Firestore",
+      "Disease reporting with real-time statistics and an epidemic heatmap",
+      "Nearby hospital search with OpenStreetMap, plus emergency contacts",
+      "Health insights and a dark/light mode UI",
+    ],
+  },
+  eyhouse: {
+    platform: "Mobile app (Flutter)", status: "Academic project",
+    overview: "A property finding and listing app for homes, offices, P.G. accommodations and shops.",
+    features: [
+      "Listings for homes, offices, P.G. accommodations and shops",
+      "Smart search and filtering",
+      "Firebase Authentication, Firestore and Storage",
+      "In-app messaging and interactive maps",
+      "Glassmorphism UI with smooth animations and lateral navigation",
+      "Integrated relocation / transport services",
+    ],
+  },
+  "healthscope-web": {
+    platform: "Web application", status: "Academic project",
+    overview: "A web-based health platform for checking symptoms and keeping track of health reports.",
+    features: ["Symptom checking", "User authentication and profile management", "Health reporting", "PHP backend APIs with MySQL database integration"],
+  },
+  "diu-bus": {
+    platform: "Web + IoT prototype", status: "Academic project",
+    overview: "An e-ticketing system for Daffodil International University buses with live bus tracking.",
+    features: ["E-ticketing interface", "IoT-based GPS tracking prototype", "Real-time bus location monitoring"],
+  },
+};
+Object.entries(PROJECT_DETAILS).forEach(([id, d]) => Object.assign(window.PROJECTS[id] || {}, d));
+window.PROJECTS["healthscope-bd"].stack = ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "OpenStreetMap", "AI"];
+window.PROJECTS.eyhouse.stack = ["Flutter", "Dart", "Firebase", "Provider", "Maps"];
+
 /* ---------- CSS mockups ---------- */
 window.mockHTML = function (id) {
   const p = window.PROJECTS[id] || {};

@@ -90,6 +90,42 @@ html.pt-enter .loader { display: none; }
 .header__menu { display: none; font-weight: 500; align-items: center; gap: .5rem; }
 .header__menu span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
+/* ================= PHONE TAB BAR ================= */
+.tabbar { display: none; }
+@media (max-width: 700px) {
+  .tabbar {
+    position: fixed; z-index: 55; left: 50%; bottom: calc(.8rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    display: flex; gap: .15rem; padding: .35rem; border-radius: 999px; width: min(calc(100% - 1.6rem), 420px);
+    background: rgba(20, 22, 24, .86); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .08);
+    transition: transform .5s var(--ease-out), opacity .4s;
+  }
+  .tabbar.is-hidden { transform: translate(-50%, 140%); opacity: 0; }
+  body.is-loading .tabbar, body.menu-open .tabbar, body.drawer-open .tabbar { transform: translate(-50%, 140%); opacity: 0; }
+  .tabbar a {
+    flex: 1; display: grid; justify-items: center; gap: .15rem; padding: .5rem 0 .4rem; border-radius: 999px;
+    color: rgba(255, 255, 255, .6); font-size: .64rem; font-weight: 500; letter-spacing: .02em; transition: background .3s, color .3s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tabbar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a:active { transform: scale(.94); }
+  body[data-page="Home"] .tabbar a[data-tab="Home"], body[data-page="Work"] .tabbar a[data-tab="Work"],
+  body[data-page="About"] .tabbar a[data-tab="About"], body[data-page="Resume"] .tabbar a[data-tab="Resume"],
+  body[data-page="Contact"] .tabbar a[data-tab="Contact"] { background: #fff; color: var(--dark); }
+  /* room so the bar never covers the end of the page */
+  .footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+  /* the floating round menu button would double up with the tab bar */
+  .menu-btn { display: none; }
+  body.menu-open .menu-btn { display: block; }
+  /* tighter rhythm and smaller round button on phones */
+  .intro { padding: 4.5rem 0 3rem; }
+  .intro__side .round-btn { width: 128px; height: 128px; }
+  .showcase { padding: 4rem 0 4.5rem; }
+  .papers { padding-bottom: 4rem; }
+  /* a light press effect on tappable cards */
+  .bento__card:active, a.tile:active, .work__item a:active .card-media, .paper-row:active, .dn:active { transform: scale(.98); transition: transform .15s; }
+}
+
 /* ================= FLOATING MENU BUTTON ================= */
 .menu-btn {
   position: fixed; top: 1.5rem; right: var(--gutter); z-index: 60;
@@ -989,6 +1025,16 @@ a.tile:hover .mock--phone { transform: translateY(10%) scale(1.04); }
 .drawer__meta dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--grey); margin-bottom: .35rem; }
 .drawer__meta dd { font-weight: 500; line-height: 1.4; }
 .drawer__block { margin-top: 2.6rem; }
+.drawer__facts { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.drawer__facts li { display: grid; gap: .1rem; padding: .6rem .9rem; border-radius: 14px; background: color-mix(in srgb, var(--c) 8%, #fff); border: 1px solid color-mix(in srgb, var(--c) 18%, #fff); }
+.drawer__facts small { font-size: .66rem; text-transform: uppercase; letter-spacing: .1em; color: var(--grey); }
+.drawer__facts b { font-size: .9rem; font-weight: 600; }
+.drawer__facts a { color: color-mix(in srgb, var(--c) 80%, #000); text-decoration: underline; text-underline-offset: 2px; }
+.drawer__overview { font-size: 1.05rem; line-height: 1.7; color: #2E333A; max-width: 40em; }
+.drawer__features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.drawer__features li { display: flex; gap: .7rem; align-items: flex-start; padding: .85rem 1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); line-height: 1.5; font-size: .95rem; }
+.drawer__features i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-style: normal; font-size: .7rem; font-weight: 700; color: #fff; background: color-mix(in srgb, var(--c) 85%, #000); margin-top: .1rem; }
+@media (max-width: 700px) { .drawer__features { grid-template-columns: 1fr; } }
 .drawer__block .eyebrow { margin-bottom: 1rem; }
 .drawer__points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .drawer__points li { display: flex; flex-direction: column; gap: .9rem; padding: 1.2rem; border-radius: 18px; background: #fff; border: 1px solid var(--line); line-height: 1.5; transition: transform .5s var(--ease-out), box-shadow .5s; }

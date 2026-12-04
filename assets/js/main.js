@@ -56,6 +56,18 @@
   }
   window.addEventListener("scroll", updateMenuBtn, { passive: true });
 
+  /* ---------- Phone tab bar: tucks away while scrolling down, returns on scroll up ---------- */
+  const tabbar = $(".tabbar");
+  if (tabbar) {
+    let lastY = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY, nearEnd = y + window.innerHeight > document.documentElement.scrollHeight - 80;
+      if (Math.abs(y - lastY) < 6) return;
+      tabbar.classList.toggle("is-hidden", y > lastY && y > 200 && !nearEnd);
+      lastY = y;
+    }, { passive: true });
+  }
+
   /* ---------- Toast ---------- */
   const toastEl = $(".toast");
   let toastTimer;
@@ -345,6 +357,14 @@
     $(".drawer__summary", drawer).textContent = p.summary;
     $$("[data-f]", drawer).forEach((el) => (el.textContent = p[el.dataset.f] || "—"));
     $(".drawer__points", drawer).innerHTML = (p.points || []).map((t, i) => `<li><span class="dp__n">${pad(i + 1)}</span><span>${t}</span></li>`).join("");
+    // at-a-glance facts, a longer overview and the product's key features (each hidden when the project has none)
+    const facts = [["Platform", p.platform], ["Status", p.status], ["Type", p.type]].filter(([, v]) => v);
+    if (p.link) facts.push(["Link", `<a href="${p.link}" target="_blank" rel="noopener">${p.linkText || p.domain || p.link.replace(/^https?:\/\//, "")} ↗</a>`]);
+    $(".drawer__facts", drawer).innerHTML = facts.map(([k, v]) => `<li><small>${k}</small><b>${v}</b></li>`).join("");
+    $(".drawer__overview-wrap", drawer).hidden = !p.overview;
+    $(".drawer__overview", drawer).textContent = p.overview || "";
+    $(".drawer__features-wrap", drawer).hidden = !(p.features && p.features.length);
+    $(".drawer__features", drawer).innerHTML = (p.features || []).map((t) => `<li><i>✓</i><span>${t}</span></li>`).join("");
     $(".drawer__stack", drawer).innerHTML = (p.stack || []).map((t) => `<span style="--d:${techColor(t)}"><i></i>${t}</span>`).join("");
     const gw = $(".drawer__gallery-wrap", drawer);
     gw.hidden = !(p.gallery && p.gallery.length);
