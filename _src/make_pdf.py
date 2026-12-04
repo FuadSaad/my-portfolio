@@ -1,15 +1,15 @@
-"""Make assets/Md_Fuad_Hossain_Saad_CV.pdf from cv.html (A4, using the page's print styles).
+"""Make the two resume PDFs (A4, clickable links):
 
-Run from the project root while a local server is running:
+  assets/Md_Fuad_Hossain_Saad_CV.pdf           ATS-friendly, detailed, one column  <- from _src/cv-ats.html
+  assets/Md_Fuad_Hossain_Saad_CV_Designed.pdf  the designed version on the website  <- from cv.html
+
+Run from the project root. The designed version needs the local server:
     python -m http.server 5500          (in another terminal)
     python _src/make_pdf.py
-The links in the PDF stay clickable.
 """
 import os, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "assets", "Md_Fuad_Hossain_Saad_CV.pdf")
-URL = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:5500/cv.html"
 CHROME = next((p for p in [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
@@ -18,8 +18,14 @@ CHROME = next((p for p in [
 if not CHROME:
     sys.exit("Chrome/Edge not found")
 
+JOBS = [
+    ("file:///" + os.path.join(ROOT, "_src", "cv-ats.html").replace("\\", "/"), "Md_Fuad_Hossain_Saad_CV.pdf"),
+    ("http://localhost:5500/cv.html", "Md_Fuad_Hossain_Saad_CV_Designed.pdf"),
+]
 profile = os.path.join(tempfile.gettempdir(), "render-chrome-profile")
-subprocess.run([CHROME, "--headless=new", "--disable-gpu", f"--user-data-dir={profile}", "--no-pdf-header-footer",
-                "--virtual-time-budget=8000", "--run-all-compositor-stages-before-draw",
-                f"--print-to-pdf={OUT}", URL], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
-print("PDF ->", os.path.relpath(OUT, ROOT), os.path.getsize(OUT) // 1024, "KB")
+for url, name in JOBS:
+    out = os.path.join(ROOT, "assets", name)
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", f"--user-data-dir={profile}", "--no-pdf-header-footer",
+                    "--virtual-time-budget=8000", "--run-all-compositor-stages-before-draw",
+                    f"--print-to-pdf={out}", url], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+    print("PDF ->", os.path.relpath(out, ROOT), os.path.getsize(out) // 1024, "KB")
