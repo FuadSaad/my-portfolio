@@ -562,7 +562,8 @@ body.menu-open .menu-overlay { opacity: 1; pointer-events: auto; }
 .round-btn--accent { background: var(--accent-2); flex: none; }
 @media (max-width: 700px) {
   .work-head { grid-template-columns: 1fr; }
-  .work-head__count { width: 130px; }
+  .work-head__count { width: 104px; margin-top: -.5rem; }
+  .work-head__count text { font-size: 15px; }
   /* phones: every filter visible at once (wraps to two rows), no sideways scrolling */
   .work-controls--sticky { width: calc(100% - 4.4rem); border-radius: 22px; padding: .45rem; }   /* leaves room for the round menu button */
   .work-controls--sticky .filters { flex-wrap: wrap; gap: .3rem; }
@@ -1149,6 +1150,13 @@ body[data-env="artifact"] [data-dl] { display: none; }
   .rs-head { grid-template-columns: 1fr; gap: 1rem; }
   .rs-proj { grid-template-columns: 1fr; }
   .rs-links { font-size: .78rem; }
+  /* phones: project name and description get the full width, the link sits underneath */
+  .rs-proj li { flex-direction: column; align-items: flex-start; gap: .4rem; }
+  /* download buttons: the main one full width, the other two side by side and smaller */
+  .page-head--cv .cv-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .page-head--cv .cv-actions .pill-btn { display: flex; padding: .95rem 1rem; justify-content: center; text-align: center; font-size: .9rem; }
+  .page-head--cv .cv-actions .pill-btn:first-child { grid-column: 1 / -1; }
+  .rs-stats b { font-size: 1.5rem; }
 }
 
 /* ================= PRINT (Resume → PDF, A4) ================= */
@@ -1287,7 +1295,7 @@ body[data-env="artifact"] [data-print] { display: none; }
   .paper-row { grid-template-columns: 1fr auto; gap: .6rem 1rem; padding: 1.8rem .2rem; }
   .paper-row__venue, .paper-row__title, .paper-row__tags { grid-column: 1; }
   .paper-row__arrow { grid-column: 2; grid-row: 2 / span 3; align-self: center; }
-  .paper-row__thumb { display: block; grid-column: 1 / -1; width: 100%; aspect-ratio: 640 / 520; object-fit: cover; border-radius: 16px; margin-bottom: .6rem; box-shadow: 0 20px 40px -26px rgba(0, 0, 0, .45); }
+  .paper-row__thumb { display: block; grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 15%; border-radius: 16px; margin-bottom: .6rem; box-shadow: 0 20px 40px -26px rgba(0, 0, 0, .45); }
 }
 
 /* ================= FILM GRAIN on dark surfaces ================= */
@@ -1502,7 +1510,7 @@ body[data-env="artifact"] [data-print] { display: none; }
   .tc--0, .tc--2, .tc--5 { left: 0; } .tc--1, .tc--3, .tc--4 { right: 0; }
 }
 @media (max-width: 760px) {
-  .tour__inner { justify-content: flex-start; gap: 1.1rem; padding-top: 6.5rem; }
+  .tour__inner { justify-content: flex-start; gap: 1.1rem; padding-top: 5rem; }
   .tour__top { grid-template-columns: 1fr; gap: 1.1rem; }
   .tour__cap h3 { font-size: 1.55rem; margin: .55rem 0 .45rem; }
   .tour__cap p { font-size: .88rem; }
