@@ -4,165 +4,187 @@
 <meta charset="utf-8">
 <title>Md. Fuad Hossain Saad - CV</title>
 <!--
-  ATS-friendly CV. Rendered to assets/Md_Fuad_Hossain_Saad_CV.pdf by _src/make_pdf.py.
-  Rules kept on purpose so applicant-tracking systems read it cleanly:
-  one column, standard section names, plain text (no icons, photos, tables or text in images),
-  a common font, dates as "Mon YYYY – Mon YYYY", and links written out as text.
+  ATS-friendly CV in a classic academic (LaTeX-style) look.
+  Rendered to assets/Md_Fuad_Hossain_Saad_CV.pdf by _src/make_pdf.py.
+  ATS rules kept: one column, standard section names, real selectable text (icons are decoration only),
+  no tables, a common serif font, links also written out as text, consistent dates.
 -->
 <style>
-  @page { size: A4; margin: 12mm 14mm 11mm; }
+  @page { size: A4; margin: 10mm 12mm 10mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; font-size: 9.3pt; line-height: 1.34; color: #111; }
+  body { font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: 10.2pt; line-height: 1.28; color: #111; position: relative; }
   a { color: #111; text-decoration: none; }
-  h1 { font-size: 19pt; letter-spacing: .02em; }
-  .photo { position: absolute; top: 0; right: 0; width: 23mm; height: 27mm; object-fit: cover; object-position: 50% 30%; border: .4mm solid #ccc; }
-  body:has(.photo) .contact, body:has(.photo) .title { padding-right: 26mm; }
-  .title { font-size: 10.5pt; font-weight: bold; margin-top: 1mm; }
-  .contact { margin-top: 1.6mm; font-size: 9pt; }
-  .contact span + span::before { content: " | "; color: #555; }
-  h2 { font-size: 10.2pt; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid #111; padding-bottom: .6mm; margin: 3.6mm 0 1.8mm; break-after: avoid; }
-  h3 { font-size: 9.8pt; break-after: avoid; }
-  .row { display: flex; justify-content: space-between; gap: 6mm; align-items: baseline; break-after: avoid; }
-  .row .date { white-space: nowrap; font-weight: bold; }
-  .sub { font-style: italic; margin-bottom: 1mm; }
-  ul { padding-left: 4.6mm; }
-  li { margin-top: .5mm; break-inside: avoid; }
-  .entry { margin-top: 2.2mm; }   /* long entries may continue on the next page; headings stay with their first line */
+  a.u { text-decoration: underline; text-underline-offset: 1.5px; }
+  b, strong { font-weight: bold; }
+
+  /* header: centred name and contact, photo at the right */
+  .head { text-align: center; padding: 0 30mm; min-height: 27.5mm; }   /* as tall as the photo, so the summary starts below it */
+  h1 { font-size: 23pt; font-weight: bold; letter-spacing: .03em; line-height: 1.1; }
+  .head hr { border: 0; border-top: .9px solid #111; margin: 1.2mm auto 1.6mm; width: 100%; }
+  .line { font-size: 9.8pt; margin-top: .6mm; }
+  .line .sep { margin: 0 1.4mm; color: #333; }
+  .ico { display: inline-flex; align-items: center; gap: 1mm; }
+  .ico svg { width: 3.4mm; height: 3.4mm; flex: none; }
+  .photo { position: absolute; top: -1mm; right: 0; width: 24mm; height: 28mm; object-fit: cover; object-position: 50% 30%; }
+
+  .summary { margin-top: 3mm; text-align: justify; }
+
+  /* sections: navy small caps with a rule */
+  h2 { font-size: 11.6pt; font-weight: bold; font-variant: small-caps; letter-spacing: .03em; color: #1a2a8c;
+       border-bottom: .9px solid #555; padding: 0 0 .5mm 2.5mm; margin: 3.4mm 0 1.6mm; break-after: avoid; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; break-after: avoid; }
+  .row > :last-child { text-align: right; white-space: nowrap; flex: none; }
+  .row b { font-weight: bold; }
+  .entry { margin-top: 2mm; }
   .entry:first-of-type { margin-top: 0; }
-  .skills p { margin-top: .8mm; }
-  .skills b { display: inline; }
-  p.note { margin-top: 1mm; }
+  .muted { color: #222; }
+  .tech { margin-top: .3mm; }
+  ul { padding-left: 6.5mm; margin-top: .4mm; }
+  li { margin-top: .35mm; break-inside: avoid; }
+  .skills p { margin-top: .5mm; }
+  .refs { display: flex; gap: 10mm; }
+  .refs > div { flex: 1; }
 </style>
 </head>
 <body>
 
-<!-- passport-style photo, top right; positioned out of the text flow so ATS still reads name/contact first -->
+<!-- passport-style photo, top right; positioned out of the text flow so ATS reads the name and contact first -->
 <img class="photo" src="../assets/img/cv-photo-crop.jpg" alt="" onerror="this.remove()">
-<h1>MD. FUAD HOSSAIN SAAD</h1>
-<p class="title">Software Developer | Web &amp; Mobile Apps | ERP / CRM Systems | AI/ML Research</p>
-<p class="contact"><span>Dhaka, Bangladesh</span><span>+880 1943-033803</span><span><a href="mailto:contactwithfuad@gmail.com">contactwithfuad@gmail.com</a></span></p>
-<p class="contact"><span>Portfolio: <a href="https://md-fuad-hossain-saad.vercel.app">md-fuad-hossain-saad.vercel.app</a></span><span>LinkedIn: <a href="https://www.linkedin.com/in/fuadhossainsaad">linkedin.com/in/fuadhossainsaad</a></span></p>
-<p class="contact"><span>ResearchGate: <a href="https://www.researchgate.net/profile/Md-Fuad-Saad">researchgate.net/profile/Md-Fuad-Saad</a></span><span>GitHub: <a href="https://github.com/FuadSaad">github.com/FuadSaad</a></span></p>
 
-<h2>Professional Summary</h2>
-<p>Software Developer and Computer Science and Engineering graduate (Daffodil International University, CGPA 3.51/4.00) with hands-on experience building enterprise software, business websites and cross-platform mobile applications. At Mariners Group, built most of the BridgeOne ERP — the dashboard, Inventory, Accounts, Production, Asset Management, Configuration, Multilayer Approval, BRG Connect and My Workspace modules — and contributes to the BridgeOne CRM and POS. Developed and published two mobile apps on Google Play (Flutter and React Native) and helped deliver seven business websites. Combines product development with applied machine-learning research: two published conference papers and ongoing work on explainable deep learning for Alzheimer’s disease classification.</p>
+<header class="head">
+  <h1>MD FUAD HOSSAIN SAAD</h1>
+  <hr>
+  <p class="line">+8801943-033803<span class="sep">|</span><a href="mailto:contactwithfuad@gmail.com">contactwithfuad@gmail.com</a><span class="sep">|</span>Mohakhali, Dhaka 1212</p>
+  <p class="line">
+    <a class="ico u" href="https://github.com/FuadSaad"><svg viewBox="0 0 24 24"><path fill="#111" d="M12 1.5a10.5 10.5 0 0 0-3.3 20.5c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.4-3.5-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.1 3.1.9.1-.7.4-1.1.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.3 0c2-1.4 2.9-1.1 2.9-1.1.6 1.4.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 2v2.9c0 .3.2.6.7.5A10.5 10.5 0 0 0 12 1.5z"/></svg>FuadSaad</a><span class="sep">|</span><a class="ico u" href="https://www.linkedin.com/in/fuadhossainsaad"><svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#111"/><path fill="#fff" d="M6 9.5h2.6V18H6zM7.3 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.3 9.5h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6z"/></svg>Md. Fuad Hossain Saad</a><span class="sep">|</span><a class="ico u" href="https://www.researchgate.net/profile/Md-Fuad-Saad"><svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#111"/><text x="12" y="16.5" fill="#fff" font-family="Arial" font-size="10" font-weight="700" text-anchor="middle">RG</text></svg>ResearchGate</a><span class="sep">|</span><a class="ico u" href="https://md-fuad-hossain-saad.vercel.app"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#111"/><circle cx="12" cy="9" r="3.4" fill="#fff"/><path fill="#fff" d="M5.6 18.6c1.3-2.6 3.7-4 6.4-4s5.1 1.4 6.4 4a8.6 8.6 0 0 1-12.8 0z"/></svg>Portfolio</a>
+  </p>
+</header>
 
-<h2>Core Competencies</h2>
-<p>ERP Development · CRM Development · POS Systems · Full-Stack Web Development · REST API Integration · Database Design (PostgreSQL, MySQL) · Cross-Platform Mobile Development · Flutter · React Native · Next.js · Node.js · Business Workflow Automation · Multi-Level Approval Workflows · Dashboards and Reporting · Machine Learning · Deep Learning · Predictive Analytics · Explainable AI · Technical Documentation · Troubleshooting and System Stabilization</p>
+<p class="summary">Software Developer and Computer Science and Engineering graduate with hands-on experience in enterprise software, web and cross-platform mobile development, and a strong interest in research, data analytics and machine learning. At Mariners Group, built most of the BridgeOne ERP and contributes to its CRM and POS; published two mobile apps on Google Play and helped deliver seven business websites. Experienced in published research involving Machine Learning, Association Rule Mining, Deep Learning and predictive analytics. A responsible, detail-oriented team player with strong communication and leadership skills.</p>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span>B.Sc. in <b>Computer Science &amp; Engineering</b></span><span>Sep 2022 – July 2026</span></div>
+  <div class="row"><span>Daffodil International University</span><span>CGPA – 3.51/4.00</span></div>
+  <div>Daffodil Smart City, Birulia, Savar, Dhaka-1216</div>
+</div>
+<div class="entry">
+  <div class="row"><b>Higher Secondary Certificate</b><span>2021</span></div>
+  <div class="row"><span>Gazipur Cantonment College</span><span>GPA – 5.00/5.00</span></div>
+  <div>BOF, Gazipur Cantonment, Shimultali, Gazipur-1703</div>
+</div>
+<div class="entry">
+  <div class="row"><b>Secondary School Certificate</b><span>GPA – 4.94/5.00</span></div>
+  <div>Rajendrapur Cantonment Board High School</div>
+</div>
 
 <h2>Technical Skills</h2>
 <div class="skills">
-  <p><b>Programming Languages:</b> Python, JavaScript, Dart, PHP, C, C++</p>
-  <p><b>Web and Backend:</b> Next.js, Node.js, HTML5, CSS3, PHP, Prisma ORM, REST APIs</p>
-  <p><b>Mobile Development:</b> Flutter, Dart, React Native</p>
-  <p><b>Databases and Cloud Services:</b> PostgreSQL (Neon), Supabase, Firebase (Authentication, Cloud Firestore), MySQL</p>
-  <p><b>AI / Machine Learning:</b> PyTorch, scikit-learn, XGBoost, Random Forest, Support Vector Machines, Artificial Neural Networks, 3D CNN, Transformers, Graph Neural Networks, association rule mining, predictive and prescriptive analytics, explainable AI (Grad-CAM, SHAP, LIME), model evaluation, data analysis</p>
-  <p><b>Tools:</b> Git, GitHub, VS Code, XAMPP, UI/UX design, technical documentation, academic writing, Microsoft Office</p>
+  <p><b>Programming &amp; Data Analysis:</b> Python | JavaScript | Dart | PHP | C | C++ | Java</p>
+  <p><b>Web &amp; Backend:</b> Next.js | Node.js | HTML5 | CSS3 | Prisma ORM | REST APIs</p>
+  <p><b>Mobile Development:</b> Flutter | React Native | Provider</p>
+  <p><b>Database &amp; Cloud:</b> PostgreSQL (Neon) | MySQL | Supabase | Firebase (Authentication, Cloud Firestore, Storage)</p>
+  <p><b>Machine Learning &amp; Research:</b> Machine Learning | Deep Learning | PyTorch | scikit-learn | Data Analysis | Predictive Analytics | Association Rule Mining | Explainable AI (Grad-CAM, SHAP, LIME)</p>
+  <p><b>Tools:</b> Git | GitHub | VS Code | XAMPP | MS Word | MS Excel | PowerPoint</p>
+  <p><b>Additional Skills:</b> Academic Writing | Research Documentation | Technical Writing | UI/UX | Presentation | Communication</p>
 </div>
 
 <h2>Professional Experience</h2>
 <div class="entry">
-  <div class="row"><h3>Junior Software Developer — Mariners Group</h3><span class="date">Sep 2026 – Present</span></div>
-  <p class="sub">IT &amp; Multimedia Department, Dhaka, Bangladesh</p>
+  <div class="row"><span><b>Junior Software Developer</b> — Mariners Group</span><span>Sep 2026 – Present</span></div>
+  <div class="row"><i>IT &amp; Multimedia Department, Dhaka, Bangladesh</i><span><a class="u" href="https://erp.brg1.io">ERP</a> / <a class="u" href="https://crm.brg1.io">CRM</a></span></div>
   <ul>
-    <li>Built most of the BridgeOne ERP (erp.brg1.io), the enterprise resource planning system used for the group’s day-to-day operations — every module except Sales, Purchase, HRM and RTM.</li>
-    <li>Developed the ERP dashboard that gives managers a live business overview with KPI cards, pending approvals, alerts and one-click access to every module.</li>
-    <li>Built the Inventory, Accounts and Production modules, covering stock tracking and inventory valuation, accounting records and production workflows.</li>
-    <li>Built the Asset Management and Configuration modules and the My Workspace area of the ERP.</li>
-    <li>Designed and implemented the Multilayer Approval engine that routes documents such as sales orders through multi-level approval chains in the correct order.</li>
-    <li>Built BRG Connect as part of the BridgeOne ERP platform.</li>
-    <li>Enhanced lead-management features and business workflows in the BridgeOne CRM (crm.brg1.io), which covers the lead pipeline, conversion funnel, acquisition channels and team dashboards; resolved issues to keep the system stable.</li>
-    <li>Took part in BridgeOne POS development and the digitization of retail transactions and business management.</li>
-    <li>Developed and maintained the group’s corporate websites and digital platforms with the team, from requirements to implementation and release.</li>
-    <li>Provided technical support, software maintenance and operational troubleshooting for internal users.</li>
+    <li>Built most of the <b>BridgeOne ERP</b> (erp.brg1.io) — every module except Sales, Purchase, HRM and RTM: the <b>dashboard, Inventory, Accounts, Production, Asset Management, Configuration, Multilayer Approval, BRG Connect and My Workspace</b>.</li>
+    <li>Developed the ERP <b>dashboard</b> that gives managers a live business overview with KPI cards, pending approvals, alerts and one-click access to every module.</li>
+    <li>Designed and implemented the <b>Multilayer Approval engine</b> that routes documents such as sales orders through multi-level approval chains in the correct order.</li>
+    <li>Enhanced <b>lead-management features and business workflows</b> in the BridgeOne CRM (crm.brg1.io) — lead pipeline, conversion funnel, acquisition channels and team dashboards — and resolved issues to keep the system stable.</li>
+    <li>Took part in <b>BridgeOne POS</b> development and the digitization of retail transactions and business management.</li>
+    <li>Developed and maintained the group’s <b>corporate websites and digital platforms</b> with the team; provided technical support, maintenance and troubleshooting.</li>
   </ul>
 </div>
 
 <h2>Projects</h2>
 <div class="entry">
-  <div class="row"><h3>Biniyog Club Mobile App — Flutter, Dart</h3><span class="date">Google Play</span></div>
-  <ul><li>Developed and published a mobile app for the Biniyog Club direct-investment platform on Google Play.</li></ul>
-</div>
-<div class="entry">
-  <div class="row"><h3>Ondeen User — React Native, JavaScript</h3><span class="date">Google Play</span></div>
-  <ul><li>Developed and published a cross-platform client mobile application with React Native on Google Play.</li></ul>
-</div>
-<div class="entry">
-  <div class="row"><h3>Business Websites — Web Development</h3><span class="date">7 live websites</span></div>
+  <div class="row"><b>Mobile Apps — Published on Google Play</b><span><a class="u" href="https://play.google.com/store/search?q=Biniyog%20Club&amp;c=apps">Biniyog Club</a> / <a class="u" href="https://play.google.com/store/search?q=Ondeen%20User&amp;c=apps">Ondeen User</a></span></div>
   <ul>
-    <li>BridgeOne (brg1.io) — corporate website for the ERP, CRM and custom software suite, with demo booking.</li>
-    <li>Mariners Group (marinersgroup.com.bd) — corporate site with business verticals, companies and careers.</li>
-    <li>MarineShadi (marineshadi.com) — Islamic matrimonial platform with biodata search by age, district and education.</li>
-    <li>Biniyog Club (biniyogclub.com) — direct-investment platform for vetted Bangladeshi businesses.</li>
-    <li>MOHS Group BD (mohsgroupbd.com) — real-estate website with properties, projects, maps and site-visit booking.</li>
-    <li>Sukherhat (sukherhat.com) — online grocery store with categories, cart, order tracking and cash-on-delivery checkout.</li>
-    <li>Pantoa BD (pantoabd.com) — sweets and bakery brand website with online shop, menu and franchise pages.</li>
+    <li><b>Biniyog Club App</b> (Flutter, Dart) — mobile app for the Biniyog Club direct-investment platform.</li>
+    <li><b>Ondeen User</b> (React Native, JavaScript) — cross-platform client application.</li>
   </ul>
 </div>
-
-<h2>Publications</h2>
 <div class="entry">
-  <div class="row"><h3>Identifying Factors Behind Late Assignment Submission using ML &amp; ARM</h3><span class="date">QPAIN 2026</span></div>
-  <p>Published conference paper. Analyzed student behavioral patterns using association rule mining, XGBoost and Support Vector Machines (SVM) to identify the factors associated with late assignment submission.</p>
+  <div class="row"><b>Business Websites — Web Development</b><span>7 live websites</span></div>
+  <ul>
+    <li><b>BridgeOne</b> (<a class="u" href="https://brg1.io">brg1.io</a>) — ERP, CRM &amp; software suite · <b>Mariners Group</b> (<a class="u" href="https://marinersgroup.com.bd">marinersgroup.com.bd</a>) — corporate website</li>
+    <li><b>MarineShadi</b> (<a class="u" href="https://marineshadi.com">marineshadi.com</a>) — matrimonial platform · <b>Biniyog Club</b> (<a class="u" href="https://biniyogclub.com">biniyogclub.com</a>) — investment platform</li>
+    <li><b>MOHS Group BD</b> (<a class="u" href="https://mohsgroupbd.com">mohsgroupbd.com</a>) — real estate · <b>Sukherhat</b> (<a class="u" href="https://sukherhat.com">sukherhat.com</a>) — e-commerce · <b>Pantoa BD</b> (<a class="u" href="https://pantoabd.com">pantoabd.com</a>) — bakery shop</li>
+  </ul>
 </div>
 <div class="entry">
-  <div class="row"><h3>Predictive-Prescriptive Analytics for E-commerce Profit Optimization</h3><span class="date">ICBISD</span></div>
-  <p>Published conference paper. Explored Artificial Neural Networks, Random Forest and XGBoost with data-driven optimization techniques for e-commerce profitability, discount and shipping decisions. Full list: researchgate.net/profile/Md-Fuad-Saad</p>
-</div>
-
-<h2>Ongoing Research</h2>
-<div class="entry">
-  <div class="row"><h3>NeuroGAT: 3D CNN-Transformer Hybrid GNN for Alzheimer’s Classification</h3><span class="date">In progress</span></div>
-  <p>Developing a multimodal framework that integrates 3D medical imaging, clinical data and graph attention networks, and applying explainable AI techniques — Grad-CAM, SHAP and LIME — for model interpretability.</p>
-</div>
-
-<h2>Academic Projects</h2>
-<div class="entry">
-  <div class="row"><h3>HealthScope BD — Flutter, Dart, Firebase, AI</h3></div>
-  <ul><li>AI-powered epidemic tracker and health companion with symptom prediction, Firebase Authentication, Cloud Firestore, disease reporting and real-time statistics.</li></ul>
+  <div class="row"><b>HealthScope BD — AI-Powered Epidemic Tracker &amp; Health Companion</b><a class="u" href="https://github.com/FuadSaad">Github</a></div>
+  <div class="tech"><b>Technologies:</b> Flutter, Dart, Firebase, Cloud Firestore, OpenStreetMap</div>
+  <ul>
+    <li>Developed a mobile health application using <b>Flutter and Dart</b> with AI-based symptom prediction and epidemic tracking.</li>
+    <li>Implemented <b>Firebase Authentication, Cloud Firestore, disease reporting, real-time statistics, and epidemic heatmap</b> features.</li>
+    <li>Built healthcare utilities including <b>nearby hospital search, emergency contacts, health insights, and dark/light mode UI</b>.</li>
+  </ul>
 </div>
 <div class="entry">
-  <div class="row"><h3>EyHouse — Flutter, Firebase, Maps</h3></div>
-  <ul><li>Property discovery platform with search and filtering, in-app messaging and interactive maps.</li></ul>
+  <div class="row"><b>EyHouse — Property Finding &amp; Listing Application</b><a class="u" href="https://github.com/FuadSaad">Github</a></div>
+  <div class="tech"><b>Technologies:</b> Flutter, Dart, Firebase, Provider</div>
+  <ul>
+    <li>Developed a Flutter-based property platform for <b>homes, offices, P.G. accommodations, and shops</b> with smart search and filtering.</li>
+    <li>Implemented <b>Firebase Authentication, Firestore, Storage, in-app messaging, and interactive maps</b> for property management and communication.</li>
+    <li>Built a responsive <b>Glassmorphism UI/UX</b> with smooth animations, lateral navigation, and integrated relocation/transport services.</li>
+  </ul>
 </div>
 <div class="entry">
-  <div class="row"><h3>HealthScope Web — HTML, CSS, JavaScript, PHP, MySQL, XAMPP</h3></div>
-  <ul><li>Health and symptom-checking website with user authentication, profiles and health reporting.</li></ul>
+  <div class="row"><b>HealthScope Web — Web-Based Health &amp; Symptom Checker</b><a class="u" href="https://github.com/FuadSaad">Github</a></div>
+  <div class="tech"><b>Technologies:</b> HTML, CSS, JavaScript, PHP, MySQL, XAMPP</div>
+  <ul>
+    <li>Developed a <b>web-based health platform</b> featuring symptom checking, user authentication, profile management, and health reporting.</li>
+    <li>Implemented <b>PHP-based backend APIs and database integration</b> for managing user data, reports, and application functionality.</li>
+  </ul>
 </div>
 <div class="entry">
-  <div class="row"><h3>DIU Bus E-Ticketing System — UI Design, IoT, GPS</h3></div>
-  <ul><li>Designed the ticketing interface and developed an IoT-based GPS tracking prototype for real-time bus location monitoring.</li></ul>
-</div>
-
-<h2>Education</h2>
-<div class="entry">
-  <div class="row"><h3>B.Sc. in Computer Science and Engineering — Daffodil International University</h3><span class="date">Sep 2022 – Jul 2026</span></div>
-  <p>CGPA: 3.51 / 4.00</p>
-</div>
-<div class="entry">
-  <div class="row"><h3>Higher Secondary Certificate (HSC) — Gazipur Cantonment College · GPA 5.00 / 5.00</h3><span class="date">2021</span></div>
-</div>
-<div class="entry">
-  <div class="row"><h3>Secondary School Certificate (SSC) — Rajendrapur Cantonment Board High School · GPA 4.94 / 5.00</h3></div>
+  <div class="row"><span><b>DIU Bus E-Ticketing System — Ticketing &amp; Live Tracking</b> · <b>Technologies:</b> UI Design, IoT, GPS</span><span></span></div>
+  <ul><li>Designed the <b>ticketing interface</b> and developed an <b>IoT-based GPS tracking prototype</b> for real-time bus location monitoring.</li></ul>
 </div>
 
-<h2>Leadership and Extracurricular Activities</h2>
+<h2>Publications &amp; Research</h2>
 <div class="entry">
-  <div class="row"><h3>Vice President — DIU Robotics Club</h3><span class="date">Mar 2025 – Mar 2026</span></div>
+  <div class="row"><b>Identifying Factors Behind Late Assignment Submission using ML &amp; ARM</b><span>QPAIN 2026</span></div>
+  <ul><li>Published conference paper. Analyzed student behavioral patterns using <b>association rule mining, XGBoost and Support Vector Machines (SVM)</b> to identify factors associated with late assignment submission.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Predictive-Prescriptive Analytics for E-commerce Profit Optimization</b><span>ICBISD</span></div>
+  <ul><li>Published conference paper. Explored <b>ANN, Random Forest and XGBoost</b> with data-driven optimization for e-commerce profitability, discount and shipping decisions.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Impact of Smartphone Overuse on Family Relationship Quality, Sleep, and Academic Performance among University Students</b><span>Research</span></div>
+</div>
+<div class="entry">
+  <div class="row"><b>NeuroGAT: 3D CNN-Transformer Hybrid GNN for Alzheimer’s Classification</b><span>Ongoing</span></div>
+  <ul><li>Developing a multimodal framework integrating <b>3D medical imaging, clinical data and graph attention networks</b>, with explainable AI (<b>Grad-CAM, SHAP, LIME</b>) for interpretability.</li></ul>
+</div>
+
+<h2>Leadership &amp; Extracurricular Activities</h2>
+<div class="entry">
+  <div class="row"><span><b>Vice President</b>, DIU Robotics Club</span><span>Mar 2025 – Mar 2026</span></div>
   <ul><li>Supported club leadership, event coordination and team management.</li></ul>
 </div>
 <div class="entry">
-  <div class="row"><h3>Teacher and Campus Ambassador — Q-bit Learning</h3><span class="date">Jun 2024 – Jun 2026</span></div>
+  <div class="row"><span><b>Teacher &amp; Campus Ambassador</b>, Q-bit Learning</span><span>Jun 2024 – Jun 2026</span></div>
   <ul><li>Conducted educational activities and promoted learning programs.</li></ul>
 </div>
 <div class="entry">
-  <div class="row"><h3>Campus Ambassador</h3><span class="date">Oct 2024 – Dec 2025</span></div>
-  <ul>
-    <li>BUET Robotics Society (May–Dec 2025); ICT Olympiad Bangladesh (Oct 2024 – Oct 2025); Techfest IIT Bombay (Oct 2024 – Oct 2025).</li>
-  </ul>
+  <div class="row"><span><b>Campus Ambassador</b>, BUET Robotics Society · ICT Olympiad Bangladesh · Techfest IIT Bombay</span><span>Oct 2024 – Dec 2025</span></div>
 </div>
 
-<p class="note"><b>References:</b> available upon request.</p>
+<h2>References</h2>
+<div class="refs">
+  <div><b>Shah Md. Tanvir Siddiquee</b><br>Assistant Professor, Daffodil International University<br>Email: tanvir.cse@diu.edu.bd</div>
+  <div><b>Mr. Md Assaduzzaman</b><br>Assistant Professor, Daffodil International University<br>Email: assaduzzaman.cse@diu.edu.bd</div>
+</div>
 
 </body>
 </html>
