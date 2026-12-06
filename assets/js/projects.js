@@ -229,7 +229,13 @@ window.PROJECTS.eyhouse.stack = ["Flutter", "Dart", "Firebase", "Provider", "Map
 /* ---------- CSS mockups ---------- */
 // pages inside /work/ need root-absolute image paths
 window.ASSET_BASE = document.body && document.body.classList.contains("is-case") ? "/" : "";
-window.mockHTML = function (id) {
+// small copies in assets/img/sm/ (made by _src/make_small.py); the browser picks the file that fits `sizes`
+const shotSrc = (p, sizes) => {
+  const b = window.ASSET_BASE || "", sm = p.img.replace("img/work/", "img/sm/");
+  const tall = p.kind === "phone" || p.kind === "map";
+  return `src="${b}${p.img}" srcset="${b}${sm} ${tall ? 400 : 720}w, ${b}${p.img} ${tall ? 780 : 1440}w" sizes="${sizes}"`;
+};
+window.mockHTML = function (id, sizes = "(max-width: 700px) 92vw, 60vw") {
   const p = window.PROJECTS[id] || {};
   const label = p.label || p.title || "";
   const r = (n, s = "<i></i>") => s.repeat(n);
@@ -237,10 +243,10 @@ window.mockHTML = function (id) {
   const style = `style="--c:${p.color || "#1C1D20"}"`;
 
   if (p.img && (p.kind === "phone" || p.kind === "map")) {
-    return `<div class="mock mock--phone mock--phone-shot" ${style}><span class="mk-notch"></span><img src="${window.ASSET_BASE || ""}${p.img}" alt="${p.title} app screen" loading="lazy" decoding="async" /></div>`;
+    return `<div class="mock mock--phone mock--phone-shot" ${style}><span class="mk-notch"></span><img ${shotSrc(p, sizes)} alt="${p.title} app screen" loading="lazy" decoding="async" /></div>`;
   }
   if (p.img) {
-    return `<div class="mock mock--shot" ${style}><div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">${p.domain || ""}</span></div><img src="${window.ASSET_BASE || ""}${p.img}" alt="${p.title} screenshot" loading="lazy" decoding="async"${p.fit ? ` style="object-position:${p.fit}"` : ""} /></div>`;
+    return `<div class="mock mock--shot" ${style}><div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">${p.domain || ""}</span></div><img ${shotSrc(p, sizes)} alt="${p.title} screenshot" loading="lazy" decoding="async"${p.fit ? ` style="object-position:${p.fit}"` : ""} /></div>`;
   }
   if (p.kind === "phone" || p.kind === "map") {
     const inner = p.kind === "map"

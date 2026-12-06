@@ -1,3 +1,9 @@
+/* Inter Tight, served from this site (variable font, weights 300–600) */
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 300 600; font-display: swap;
+  src: url(../fonts/inter-tight-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 300 600; font-display: swap;
+  src: url(../fonts/inter-tight-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* =========================================================
    Md. Fuad Hossain Saad — Portfolio
    ========================================================= */
@@ -1714,3 +1720,13 @@ body[data-env="artifact"] [data-print] { display: none; }
   .journey__pin { padding: 4.5rem 0 3.5rem; gap: 2rem; }
 }
 @media (max-width: 700px) { .footer__bottom { position: relative; } .footer__totop { position: absolute; right: clamp(1.25rem, 4vw, 2rem); top: clamp(2.2rem, 6vw, 3rem); width: 3rem; height: 3rem; } }
+
+/* ================= PERFORMANCE ================= */
+/* looping animations rest while their section is off screen */
+.is-off, .is-off * { animation-play-state: paused !important; }
+/* phones and touch screens: glass blur is costly while scrolling, so use solid fills instead */
+@media (max-width: 900px), (pointer: coarse) {
+  .tabbar, .hero__badge .magnetic-inner, .work-controls--sticky, .c-card, .drawer__close, .drawer__overlay, .card-tag, .tc, .drawer__index
+  { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .work-controls--sticky { background: rgba(255, 255, 255, .96); }
+}

@@ -17,7 +17,7 @@
   };
 
   const P = window.PROJECTS || {};
-  const mock = (id) => (window.mockHTML ? window.mockHTML(id) : "");
+  const mock = (id, sizes) => (window.mockHTML ? window.mockHTML(id, sizes) : "");
   let lenis = null;
   const cameViaTransition = root.classList.contains("pt-enter");
   store.del("pt");
@@ -227,7 +227,7 @@
   /* ---------- Project cards: media for grid view and phones ---------- */
   $$(".work__item[data-id]").forEach((li) => {
     const p = P[li.dataset.id] || {};
-    $("a", li).insertAdjacentHTML("afterbegin", `<div class="card-media" style="--c:${p.color}">${mock(li.dataset.id)}<span class="card-tag">${p.type || ""}</span><span class="card-glare"></span><span class="card-cta">View project <b>↗</b></span></div>`);
+    $("a", li).insertAdjacentHTML("afterbegin", `<div class="card-media" style="--c:${p.color}">${mock(li.dataset.id, "(max-width: 700px) 92vw, 46vw")}<span class="card-tag">${p.type || ""}</span><span class="card-glare"></span><span class="card-cta">View project <b>↗</b></span></div>`);
   });
 
   /* ---------- Work page: filters + list/grid ---------- */
@@ -306,7 +306,7 @@
 
   /* ---------- Tiles: draw the project mockups ---------- */
   $$(".tile[data-project]").forEach((t) => {
-    const html = mock(t.dataset.project);
+    const html = mock(t.dataset.project, "(max-width: 700px) 60vw, 28vw");   // slide rows show small
     if (html) $(".tile__fallback", t)?.replaceWith(document.createRange().createContextualFragment(html));
   });
 
@@ -380,7 +380,7 @@
       $("b", btn).textContent = np.title;
       const th = $(".dn__thumb", btn);
       th.style.setProperty("--c", np.color);
-      th.innerHTML = np.img ? `<img src="${np.img}" alt="" loading="lazy" />` : "";
+      th.innerHTML = np.img ? `<img src="${(window.ASSET_BASE || "") + np.img.replace("img/work/", "img/sm/")}" alt="" loading="lazy" />` : "";
     });
     // replay the entrance animation for every project shown
     drawer.classList.remove("anim"); void drawer.offsetWidth; drawer.classList.add("anim");
@@ -541,6 +541,14 @@
     }
   }
 
+  /* ---------- Off-screen sections rest: their looping animations pause ---------- */
+  const inView = (el, margin = "150px") => {
+    const st = { on: true };
+    if (el && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { st.on = e.isIntersecting; el.classList.toggle("is-off", !e.isIntersecting); }, { rootMargin: margin }).observe(el);
+    return st;
+  };
+  $$("main > section, .footer, .work-head").forEach((el) => inView(el));
+
   /* ---------- Hero marquee: direction follows scroll ---------- */
   const track = $(".marquee__track");
   if (track && !reduceMotion) {
@@ -548,7 +556,9 @@
     const speed = (100 / 3) / (22 * 60);
     const state = { dir: 1 };
     let xp = 0;
+    const heroOn = inView($(".hero") || track);
     gsap.ticker.add((time, delta, frame) => {
+      if (!heroOn.on) return;
       xp -= speed * state.dir * gsap.ticker.deltaRatio(60);
       if (xp <= -100 / 3) xp += 100 / 3;
       if (xp > 0) xp -= 100 / 3;
@@ -689,7 +699,9 @@
       // the rows span the whole width, so the mouse is often over one: only ease off a little
       row.addEventListener("mouseenter", () => gsap.to(state, { hover: .45, duration: .6, ease: "power2.out" }));
       row.addEventListener("mouseleave", () => gsap.to(state, { hover: 1, duration: .8, ease: "power2.out" }));
+      const rowOn = inView(row, "100px");
       gsap.ticker.add((time, dt) => {
+        if (!rowOn.on) return;
         const base = window.innerWidth < 700 ? 38 : 70;          // px per second
         x += dir * base * (1 + flow.boost) * state.hover * (dt / 1000);
         if (x <= -period) x += period;
@@ -929,7 +941,7 @@
   if (list && preview && finePointer) {
     const items = $$(".work__item", list);
     const slider = $(".preview__slider", preview);
-    slider.innerHTML = items.map((li) => `<div class="preview__slide" style="--c:${(P[li.dataset.id] || {}).color}">${mock(li.dataset.id)}</div>`).join("");
+    slider.innerHTML = items.map((li) => `<div class="preview__slide" style="--c:${(P[li.dataset.id] || {}).color}">${mock(li.dataset.id, "420px")}</div>`).join("");   // hover preview card
     gsap.set([preview, pCursor], { xPercent: -50, yPercent: -50, scale: 0, visibility: "visible" });
     const px = gsap.quickTo(preview, "x", { duration: .8, ease: "power3" });
     const py = gsap.quickTo(preview, "y", { duration: .8, ease: "power3" });

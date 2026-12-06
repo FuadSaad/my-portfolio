@@ -11,7 +11,7 @@ head = re.sub(r'\s*<link rel="preload"[^>]*data-home-only[^>]*>', "", head)  # t
 chrome = re.search(r"<!--#include shared-chrome-->.*?<!--/include shared-chrome-->", idx, re.S).group(0)
 footer = re.search(r"<!--#include footer-->.*?<!--/include footer-->", idx, re.S).group(0)
 slim = re.search(r'<div class="footer__bottom">.*?</button>\s*</div>', footer, re.S).group(0)
-scripts = idx[idx.index("  <script src=\"https://cdnjs"):]
+scripts = idx[idx.index("  <script src=\"assets/vendor/gsap"):]
 
 SITE = "https://md-fuad-hossain-saad.vercel.app/"
 slim_footer = f'<footer class="footer footer--slim">\n    {slim}\n  </footer>'
