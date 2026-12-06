@@ -301,6 +301,9 @@
     }));
   }
 
+  /* ---------- Case-study pages: draw the project's mockup ---------- */
+  $$("[data-mock]").forEach((el) => (el.innerHTML = mock(el.dataset.mock)));
+
   /* ---------- Tiles: draw the project mockups ---------- */
   $$(".tile[data-project]").forEach((t) => {
     const html = mock(t.dataset.project);
@@ -368,7 +371,9 @@
     $(".drawer__stack", drawer).innerHTML = (p.stack || []).map((t) => `<span style="--d:${techColor(t)}"><i></i>${t}</span>`).join("");
     const gw = $(".drawer__gallery-wrap", drawer);
     gw.hidden = !(p.gallery && p.gallery.length);
-    $(".drawer__gallery", drawer).innerHTML = (p.gallery || []).map(([src, cap]) => `<figure><img src="${src}" alt="${cap}" loading="lazy" /><figcaption>${cap}</figcaption></figure>`).join("");
+    $(".drawer__gallery", drawer).innerHTML = (p.gallery || []).map(([src, cap]) => `<figure><img src="${window.ASSET_BASE || ""}${src}" alt="${cap}" loading="lazy" /><figcaption>${cap}</figcaption></figure>`).join("");
+    const caseLink = $(".drawer__case", drawer);
+    if (caseLink) caseLink.href = `/work/${id}.html`;
     [-1, 1].forEach((s) => {
       const nid = order[(idx + s + order.length) % order.length], np = P[nid];
       const btn = $(`.dn[data-step="${s}"]`, drawer);
@@ -439,7 +444,10 @@
 
   /* ---------- Page transitions ---------- */
   const transition = $(".transition");
+  const caseId = (href) => (href.match(/(?:^|\/)work\/([\w-]+)\.html/) || [])[1];
   const pageName = (href) => {
+    const id = caseId(href);
+    if (id && P[id]) return P[id].title;
     const f = (href.split("/").pop() || "index.html").split(/[?#]/)[0];
     return { "": "Home", "index.html": "Home", "work.html": "Work", "about.html": "About", "contact.html": "Contact", "cv.html": "Resume" }[f] || "Home";
   };
@@ -449,12 +457,15 @@
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     if (a.target === "_blank") return;
     const href = a.getAttribute("href");
-    if (!/^[\w-]+\.html(\?[^#]*)?$/.test(href)) return;   // only our own pages
+    if (!/^\/?(work\/)?[\w-]+\.html(\?[^#]*)?$/.test(href)) return;   // only our own pages
     e.preventDefault();
     const current = (location.pathname.split("/").pop() || "index.html");
-    if (href === current && !body.classList.contains("menu-open")) { lenis ? lenis.scrollTo(0) : window.scrollTo(0, 0); return; }
+    if (href.replace(/^\//, "") === current && !location.pathname.includes("/work/") && !body.classList.contains("menu-open")) { lenis ? lenis.scrollTo(0) : window.scrollTo(0, 0); return; }
     $(".transition__text").textContent = pageName(href);
+    const cid = caseId(href), tc = cid && P[cid] ? P[cid].color : "";
+    tc ? root.style.setProperty("--tc", tc) : root.style.removeProperty("--tc");
     store.set("pt", "1");
+    tc ? store.set("ptc", tc) : store.del("ptc");
     const h = window.innerHeight;
     gsap.timeline({ onComplete: () => (window.location.href = href) })
       .set(transition, { y: h * 1.25 })
@@ -491,12 +502,14 @@
     });
   }
 
-  /* ---------- Intro: loader (home) or transition-out ---------- */
-  const loader = $(".loader");
+  /* ---------- Intro: loader (home, once per visit) or transition-out ---------- */
+  let loader = $(".loader");
+  if (loader && store.get("seen")) { loader.remove(); loader = null; }   // the greeting plays only on the first page of a visit
+  store.set("seen", "1");
   if (cameViaTransition) {
-    $(".transition__text").textContent = page;
+    $(".transition__text").textContent = body.classList.contains("is-case") ? ($(".case__title")?.textContent || page) : page;
     loader?.remove();
-    gsap.timeline({ delay: .35, onStart: unlock })
+    gsap.timeline({ delay: .35, onStart: unlock, onComplete: () => { root.style.removeProperty("--tc"); store.del("ptc"); } })
       .set(transition, { y: 0 })
       .add(() => root.classList.remove("pt-enter"))
       .to(transition, { y: () => -window.innerHeight * 1.25, duration: .9, ease: "power3.inOut" })
@@ -506,7 +519,10 @@
     const words = ["Hello", "হ্যালো", "Bonjour", "Ciao", "Olá", "やあ", "Hallå", "Guten tag", "Salam"];
     const text = $(".loader__text");
     const tl = gsap.timeline();
+    const name = $(".loader__name");
+    if (name) name.innerHTML = [...name.textContent].map(c => `<span class="ch">${c}</span>`).join("");
     tl.from(".loader__word", { opacity: 0, y: 20, duration: .5 });
+    tl.to(".loader__name .ch", { y: 0, duration: .6, stagger: .025, ease: "power3.out" }, .1);
     words.forEach((w, i) => tl.call(() => (text.textContent = w), null, i === 0 ? ">" : ">+=" + (i === 1 ? .55 : .14)));
     tl.to(loader, { yPercent: -100, duration: .9, ease: "power3.inOut", delay: .25, onStart: unlock })
       .to(".loader__curve", { height: 0, duration: .9, ease: "power3.inOut" }, "<")
@@ -841,6 +857,63 @@
   } else if (tour) {
     $$(".tour__tabs li", tour)[0]?.classList.add("is-active");
   }
+
+  /* ---------- Journey: pinned horizontal scroll on desktop ---------- */
+  const journey = $(".journey");
+  if (journey) {
+    const track = $(".journey__track", journey), stops = $$(".journey__stop", journey);
+    const light = (x) => stops.forEach(st => st.classList.toggle("is-on", st.offsetLeft + 8 <= x));
+    gsap.matchMedia().add("(min-width: 901px) and (pointer: fine)", () => {
+      const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+      const tw = gsap.to(track, {
+        x: () => -dist(), ease: "none",
+        scrollTrigger: {
+          trigger: journey, start: "top top", end: () => "+=" + dist(), pin: ".journey__pin", scrub: .6, invalidateOnRefresh: true, anticipatePin: 1,
+          onUpdate: (st) => light(st.progress * dist() + window.innerWidth * .55),
+        },
+      });
+      gsap.fromTo(".journey__line span", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: journey, start: "top top", end: () => "+=" + dist(), scrub: .6 } });
+      return () => { tw.scrollTrigger && tw.scrollTrigger.kill(); stops.forEach(st => st.classList.remove("is-on")); };
+    });
+    gsap.from(stops, { y: 40, opacity: 0, duration: .8, stagger: .06, ease: "power3.out", scrollTrigger: { trigger: journey, start: "top 70%" } });
+  }
+
+  /* ---------- Text scramble on hover (nav, menu, footer links) ---------- */
+  if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!<>-_/[]{}=+*^?#";
+    const scramble = (el) => {
+      if (el._scr) return;
+      const final = el.dataset.text || (el.dataset.text = el.textContent);
+      el.style.minWidth = el.getBoundingClientRect().width + "px";
+      let frame = 0; const total = final.length * 2 + 6;
+      el._scr = setInterval(() => {
+        frame++;
+        el.textContent = [...final].map((ch, i) => ch === " " ? " " : (frame >= i * 2 + 6 ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join("");
+        if (frame >= total) { clearInterval(el._scr); el._scr = null; el.textContent = final; el.style.minWidth = ""; }
+      }, 28);
+    };
+    // the side-menu links hold a dot + a bare text node: wrap the text so it can be scrambled
+    $$(".side-menu__nav a").forEach(a => {
+      const tn = [...a.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+      if (tn) { const sp = document.createElement("span"); sp.className = "scr"; sp.textContent = tn.textContent.trim(); a.replaceChild(sp, tn); }
+    });
+    const targets = [[".nav-link", ".magnetic-inner"], [".side-menu__nav a", ".scr"], [".u-line", null], [".case__back", null]];
+    targets.forEach(([sel, inner]) => $$(sel).forEach(a => {
+      const el = inner ? $(inner, a) : a;
+      if (el && !el.children.length) a.addEventListener("mouseenter", () => scramble(el));
+    }));
+  }
+
+  /* ---------- Footer: title glow follows the cursor, back to top ---------- */
+  $$(".footer").forEach(f => {
+    const t = $(".footer__title", f);
+    if (t && matchMedia("(pointer: fine)").matches) f.addEventListener("pointermove", e => {
+      const r = t.getBoundingClientRect();
+      t.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      t.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    });
+    $(".footer__totop", f)?.addEventListener("click", () => lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: "smooth" }));
+  });
 
   /* ---------- Rounded curve into the footer + footer parallax ---------- */
   const footer = $(".footer:not(.footer--slim)");

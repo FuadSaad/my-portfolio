@@ -227,6 +227,8 @@ window.PROJECTS["healthscope-bd"].stack = ["Flutter", "Dart", "Firebase Auth", "
 window.PROJECTS.eyhouse.stack = ["Flutter", "Dart", "Firebase", "Provider", "Maps"];
 
 /* ---------- CSS mockups ---------- */
+// pages inside /work/ need root-absolute image paths
+window.ASSET_BASE = document.body && document.body.classList.contains("is-case") ? "/" : "";
 window.mockHTML = function (id) {
   const p = window.PROJECTS[id] || {};
   const label = p.label || p.title || "";
@@ -235,10 +237,10 @@ window.mockHTML = function (id) {
   const style = `style="--c:${p.color || "#1C1D20"}"`;
 
   if (p.img && (p.kind === "phone" || p.kind === "map")) {
-    return `<div class="mock mock--phone mock--phone-shot" ${style}><span class="mk-notch"></span><img src="${p.img}" alt="${p.title} app screen" loading="lazy" decoding="async" /></div>`;
+    return `<div class="mock mock--phone mock--phone-shot" ${style}><span class="mk-notch"></span><img src="${window.ASSET_BASE || ""}${p.img}" alt="${p.title} app screen" loading="lazy" decoding="async" /></div>`;
   }
   if (p.img) {
-    return `<div class="mock mock--shot" ${style}><div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">${p.domain || ""}</span></div><img src="${p.img}" alt="${p.title} screenshot" loading="lazy" decoding="async"${p.fit ? ` style="object-position:${p.fit}"` : ""} /></div>`;
+    return `<div class="mock mock--shot" ${style}><div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">${p.domain || ""}</span></div><img src="${window.ASSET_BASE || ""}${p.img}" alt="${p.title} screenshot" loading="lazy" decoding="async"${p.fit ? ` style="object-position:${p.fit}"` : ""} /></div>`;
   }
   if (p.kind === "phone" || p.kind === "map") {
     const inner = p.kind === "map"
