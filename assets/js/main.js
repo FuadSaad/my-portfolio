@@ -517,10 +517,7 @@
     const words = ["Hello", "হ্যালো", "Bonjour", "Ciao", "Olá", "やあ", "Hallå", "Guten tag", "Salam"];
     const text = $(".loader__text");
     const tl = gsap.timeline();
-    const name = $(".loader__name");
-    if (name) name.innerHTML = [...name.textContent].map(c => `<span class="ch">${c}</span>`).join("");
     tl.from(".loader__word", { opacity: 0, y: 20, duration: .5 });
-    tl.to(".loader__name .ch", { y: 0, duration: .6, stagger: .025, ease: "power3.out" }, .1);
     words.forEach((w, i) => tl.call(() => (text.textContent = w), null, i === 0 ? ">" : ">+=" + (i === 1 ? .55 : .14)));
     tl.to(loader, { yPercent: -100, duration: .9, ease: "power3.inOut", delay: .25, onStart: unlock })
       .to(".loader__curve", { height: 0, duration: .9, ease: "power3.inOut" }, "<")
