@@ -502,10 +502,8 @@
     });
   }
 
-  /* ---------- Intro: loader (home, once per visit) or transition-out ---------- */
-  let loader = $(".loader");
-  if (loader && store.get("seen")) { loader.remove(); loader = null; }   // the greeting plays only on the first page of a visit
-  store.set("seen", "1");
+  /* ---------- Intro: loader (home) or transition-out ---------- */
+  const loader = $(".loader");
   if (cameViaTransition) {
     $(".transition__text").textContent = body.classList.contains("is-case") ? ($(".case__title")?.textContent || page) : page;
     loader?.remove();

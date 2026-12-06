@@ -64,7 +64,6 @@ ul { list-style: none; }
 .transition__curve { fill: var(--tc, var(--dark-2)); }
 .loader__curve, .transition__curve--bottom { top: calc(100% - 1px); }
 .transition__curve--top { bottom: calc(100% - 1px); }
-.no-loader .loader { display: none; }
 /* loader: name revealed letter by letter at the bottom */
 .loader__name {
   position: absolute; left: 50%; bottom: clamp(2rem, 5vh, 3.2rem); transform: translateX(-50%); white-space: nowrap; overflow: hidden;
