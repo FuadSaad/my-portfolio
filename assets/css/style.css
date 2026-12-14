@@ -1730,3 +1730,5 @@ body[data-env="artifact"] [data-print] { display: none; }
   { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .work-controls--sticky { background: rgba(255, 255, 255, .96); }
 }
+
+.page-head__who { margin-bottom: clamp(1rem, 2vw, 1.6rem); }

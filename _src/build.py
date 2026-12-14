@@ -7,7 +7,9 @@ import html as H, json, re, pathlib, subprocess
 root = pathlib.Path(__file__).resolve().parent.parent
 idx = (root / "index.html").read_text(encoding="utf8")
 head = idx.split("<body", 1)[0]
-head = re.sub(r'\s*<link rel="preload"[^>]*data-home-only[^>]*>', "", head)  # the hero photo is only on the home page
+# the hero photo preload and the ProfilePage schema belong to the home page only
+head = re.sub(r'\s*<link rel="preload"[^>]*data-home-only[^>]*>', "", head)
+head = re.sub(r'\s*<script type="application/ld\+json" data-home-only>.*?</script>', "", head, flags=re.S)
 chrome = re.search(r"<!--#include shared-chrome-->.*?<!--/include shared-chrome-->", idx, re.S).group(0)
 footer = re.search(r"<!--#include footer-->.*?<!--/include footer-->", idx, re.S).group(0)
 slim = re.search(r'<div class="footer__bottom">.*?</button>\s*</div>', footer, re.S).group(0)
@@ -17,11 +19,11 @@ SITE = "https://md-fuad-hossain-saad.vercel.app/"
 slim_footer = f'<footer class="footer footer--slim">\n    {slim}\n  </footer>'
 # label, <title>, meta description, footer — every page gets its own title, description and canonical URL
 pages = {
-  "about":   ("About", "About Fuad Hossain Saad — Software Developer & AI/ML Researcher",
-              "About Fuad Hossain Saad (Md. Fuad Hossain Saad): CSE graduate of Daffodil International University and software developer at Mariners Group, Dhaka. Services, experience, skills and research.", footer),
+  "about":   ("About", "About Fuad Hossain Saad (FHS) — Software Developer & AI/ML Researcher",
+              "About Fuad Hossain Saad (FHS, Md. Fuad Hossain Saad): CSE graduate of Daffodil International University and software developer at Mariners Group, Dhaka. Services, experience, skills and research.", footer),
   "work":    ("Work", "Work by Fuad Hossain Saad — ERP, CRM, Websites & Mobile Apps",
               "Projects by Fuad Hossain Saad: BridgeOne ERP, CRM and POS, business websites, Flutter and React Native apps on Google Play, and academic AI projects.", footer),
-  "cv":      ("Resume", "Fuad Hossain Saad — Resume / CV",
+  "cv":      ("Resume", "Fuad Hossain Saad (FHS) — Resume / CV",
               "Resume of Md. Fuad Hossain Saad, software developer and AI/ML researcher in Dhaka, Bangladesh: experience, education, skills, publications and projects.", footer),
   "contact": ("Contact", "Contact Fuad Hossain Saad — Hire a Software Developer in Dhaka",
               "Get in touch with Fuad Hossain Saad for ERP, CRM, web or mobile app projects. Email contactwithfuad@gmail.com or send a message.", slim_footer),
@@ -121,6 +123,15 @@ for i, pid in enumerate(order):
     desc = f'{p.get("summary", "")} Case study by Fuad Hossain Saad.'
     image = SITE + p["img"].replace("webp", "jpg") if p.get("img") and (root / p["img"].replace("webp", "jpg")).exists() else None
     h = set_meta(head, f"work/{pid}.html", title, desc, image)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CreativeWork", "@id": f"{SITE}work/{pid}.html#project", "name": p["title"], "description": p.get("summary", ""),
+         "url": f"{SITE}work/{pid}.html", "image": image or f"{SITE}assets/img/og.jpg",
+         "creator": {"@id": f"{SITE}#person"}, "author": {"@id": f"{SITE}#person"}, "keywords": ", ".join(p.get("stack") or [])},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Fuad Hossain Saad", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "Work", "item": f"{SITE}work.html"},
+            {"@type": "ListItem", "position": 3, "name": p["title"], "item": f"{SITE}work/{pid}.html"}]}]}
+    h = h.replace("</head>", '  <script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n</head>", 1)
     page = rooted(f'{h}<body data-page="Work" class="is-case">\n\n  {chrome}\n\n{body}\n  {footer}\n\n{scripts}')
     page = page.replace('href="/work/', 'href="/work/')  # already rooted
     (root / "work" / f"{pid}.html").write_text(page, encoding="utf8")

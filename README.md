@@ -44,8 +44,10 @@ link the page can't reach other sites, so there the form copies the message for 
 
 ## Search (Google) setup
 Every page has its own title, description, canonical URL and share card (`assets/img/og.jpg`);
-the home page carries Person + WebSite structured data with name variants (Fuad Hossain Saad,
-Fuad Hossain, Md. Fuad Hossain Saad). Page titles/descriptions for subpages live in `_src/build.py`.
+the home page carries Person + WebSite + ProfilePage structured data with name variants (Fuad Hossain Saad,
+Fuad Hossain, Md. Fuad Hossain Saad, FHS), and every project page has CreativeWork + breadcrumb data.
+The footer shows "Fuad Hossain Saad (FHS)" on every page. Titles/descriptions for subpages live in `_src/build.py`.
+Bing / DuckDuckGo: the IndexNow key file is `925077a02b573c0fab22ee82aec05af6.txt` in the site root.
 To get indexed quickly: add the site in Google Search Console, verify it (paste the
 `google-site-verification` meta tag in `index.html` where the comment marks it, then run `python _src/build.py`),
 submit `https://md-fuad-hossain-saad.vercel.app/sitemap.xml`, and use *URL Inspection → Request indexing*.
