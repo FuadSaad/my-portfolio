@@ -301,12 +301,55 @@
     }));
   }
 
-  /* ---------- Case-study pages: draw the project's mockup ---------- */
-  $$("[data-mock]").forEach((el) => (el.innerHTML = mock(el.dataset.mock)));
+  /* ---------- Case-study pages: draw the project's mockup only if not pre-rendered ---------- */
+  $$("[data-mock]").forEach((el) => { if (!el.children.length) el.innerHTML = mock(el.dataset.mock, "(max-width: 700px) 94vw, 1100px", true); });
+
+  /* ---------- Case-study native <dialog> lightbox ---------- */
+  const lb = $("#case-lightbox");
+  const lbDataEl = $("#case-lightbox-data");
+  if (lb && lbDataEl) {
+    let items = [];
+    try { items = JSON.parse(lbDataEl.textContent || "[]"); } catch (e) {}
+    let lbIdx = 0;
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const renderLb = (i) => {
+      if (!items.length) return;
+      lbIdx = (i + items.length) % items.length;
+      const it = items[lbIdx];
+      $(".lightbox__img", lb).src = it.src;
+      $(".lightbox__img", lb).alt = it.title || "";
+      $(".lightbox__count", lb).textContent = `${pad2(lbIdx + 1)} / ${pad2(items.length)}`;
+      $(".lightbox__route", lb).textContent = it.route || "";
+      $(".lightbox__title", lb).textContent = it.title || "";
+      $(".lightbox__desc", lb).textContent = it.desc || "";
+      const live = $(".lightbox__live", lb);
+      live.hidden = !it.url;
+      if (it.url) live.href = it.url;
+    };
+    $$("[data-lb-idx]").forEach((btn) => btn.addEventListener("click", () => {
+      renderLb(+btn.dataset.lbIdx || 0);
+      lb.showModal();
+    }));
+    $$("[data-lb-step]", lb).forEach((btn) => btn.addEventListener("click", () => renderLb(lbIdx + (+btn.dataset.lbStep || 1))));
+    lb.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") renderLb(lbIdx + 1);
+      else if (e.key === "ArrowLeft") renderLb(lbIdx - 1);
+    });
+    // Progressive-enhancement fallback for browsers lacking <dialog closedby="any"> (e.g. Safari)
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = lb.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      lb.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
+      lb.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e)) lb.close(); });
+    }
+  }
 
   /* ---------- Tiles: draw the project mockups ---------- */
-  $$(".tile[data-project]").forEach((t) => {
-    const html = mock(t.dataset.project, "(max-width: 700px) 60vw, 28vw");   // slide rows show small
+  $$(".tile[data-tile], .tile[data-project]").forEach((t) => {
+    const html = mock(t.dataset.tile || t.dataset.project, "(max-width: 700px) 60vw, 28vw");   // slide rows show small
     if (html) $(".tile__fallback", t)?.replaceWith(document.createRange().createContextualFragment(html));
   });
 
@@ -320,9 +363,15 @@
   $$("[data-print]").forEach((b) => b.addEventListener("click", () => window.print()));
 
   /* ---------- Project drawer ---------- */
-  const TECH_COLORS = { flutter: "#02569B", dart: "#0175C2", "react native": "#61DAFB", javascript: "#F7DF1E", php: "#777BB4", python: "#3776AB",
+  const TECH_COLORS = {
+    "next.js": "#111111", react: "#0EA5E9", vite: "#646CFF", "tailwind css": "#06B6D4", "node.js": "#3C873A",
+    postgresql: "#336791", prisma: "#2D3748", wordpress: "#21759B", elementor: "#92003B", vercel: "#111111",
+    "e-commerce": "#0F7A53", fintech: "#127A54", erp: "#2B3A55", crm: "#7A4E2D", pos: "#1F6F4A",
+    flutter: "#02569B", dart: "#0175C2", "react native": "#61DAFB", javascript: "#E5A910", php: "#777BB4", python: "#3776AB",
     firebase: "#FFCA28", "firebase auth": "#FFCA28", "cloud firestore": "#FFA000", mysql: "#00758F", html: "#E34F26", css: "#1572B6", xampp: "#FB7A24",
-    ai: "#7C3AED", maps: "#34A853", "google play": "#01875F", gps: "#EA4335", iot: "#0EA5E9", "ui design": "#F24E1E" };
+    ai: "#7C3AED", maps: "#34A853", "interactive maps": "#2563EB", "3d city": "#7C3AED", "google play": "#01875F", gps: "#EA4335", iot: "#0EA5E9", "ui design": "#F24E1E",
+    "rest apis": "#0D9488", "bilingual (en/bn)": "#D97706",
+  };
   const techColor = (t) => TECH_COLORS[t.toLowerCase()] || "var(--accent-2)";
   const drawer = $(".drawer");
   if (drawer) {
@@ -373,7 +422,7 @@
     gw.hidden = !(p.gallery && p.gallery.length);
     $(".drawer__gallery", drawer).innerHTML = (p.gallery || []).map(([src, cap]) => `<figure><img src="${window.ASSET_BASE || ""}${src}" alt="${cap}" loading="lazy" /><figcaption>${cap}</figcaption></figure>`).join("");
     const caseLink = $(".drawer__case", drawer);
-    if (caseLink) caseLink.href = `/work/${id}.html`;
+    if (caseLink) caseLink.href = `/work/${id}`;
     [-1, 1].forEach((s) => {
       const nid = order[(idx + s + order.length) % order.length], np = P[nid];
       const btn = $(`.dn[data-step="${s}"]`, drawer);
@@ -384,8 +433,8 @@
     });
     // replay the entrance animation for every project shown
     drawer.classList.remove("anim"); void drawer.offsetWidth; drawer.classList.add("anim");
-    const cta = $('.drawer__actions a[href^="contact.html"]', drawer);
-    if (cta) cta.href = `contact.html?project=${encodeURIComponent(p.title)}`;
+    const cta = $('.drawer__actions a[href^="/contact"], .drawer__actions a[href^="contact"]', drawer);
+    if (cta) cta.href = `/contact?project=${encodeURIComponent(p.title)}`;
     const link = $(".drawer__link", drawer);
     link.hidden = !p.link;
     if (p.link) { link.href = p.link; $(".magnetic-inner", link).textContent = (p.linkText || "Visit live site") + " ↗"; }
@@ -444,12 +493,28 @@
 
   /* ---------- Page transitions ---------- */
   const transition = $(".transition");
-  const caseId = (href) => (href.match(/(?:^|\/)work\/([\w-]+)\.html/) || [])[1];
+  const normPath = (u) => {
+    const p = u.split(/[?#]/)[0].replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/+$/, "");
+    return p || "/";
+  };
+  const caseId = (href) => (normPath(href).match(/^\/work\/([\w-]+)$/) || [])[1];
   const pageName = (href) => {
     const id = caseId(href);
     if (id && P[id]) return P[id].title;
-    const f = (href.split("/").pop() || "index.html").split(/[?#]/)[0];
-    return { "": "Home", "index.html": "Home", "work.html": "Work", "about.html": "About", "contact.html": "Contact", "cv.html": "Resume" }[f] || "Home";
+    return { "/": "Home", "/work": "Work", "/about": "About", "/contact": "Contact", "/cv": "Resume" }[normPath(href)] || "Home";
+  };
+
+  const resolveNavHref = (href) => {
+    if (location.protocol !== "file:") return href;
+    const [rawPath, qs = ""] = href.split("?");
+    const inWork = location.pathname.replace(/\\/g, "/").includes("/work/");
+    const pre = inWork ? "../" : "";
+    let file;
+    if (rawPath === "/") file = `${pre}index.html`;
+    else if (rawPath === "/work") file = inWork ? "index.html" : "work/index.html";
+    else if (rawPath.startsWith("/work/")) file = (inWork ? rawPath.slice(6) : rawPath.slice(1)) + ".html";
+    else file = `${pre}${rawPath.slice(1)}.html`;
+    return qs ? `${file}?${qs}` : file;
   };
 
   document.addEventListener("click", (e) => {
@@ -457,17 +522,17 @@
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     if (a.target === "_blank") return;
     const href = a.getAttribute("href");
-    if (!/^\/?(work\/)?[\w-]+\.html(\?[^#]*)?$/.test(href)) return;   // only our own pages
+    if (!/^\/(work(\/[\w-]+)?|about|cv|contact)?(\.html)?(\?[^#]*)?$/.test(href)) return;   // only our own pages
     e.preventDefault();
-    const current = (location.pathname.split("/").pop() || "index.html");
-    if (href.replace(/^\//, "") === current && !location.pathname.includes("/work/") && !body.classList.contains("menu-open")) { lenis ? lenis.scrollTo(0) : window.scrollTo(0, 0); return; }
+    if (location.protocol !== "file:" && normPath(href) === normPath(location.pathname) && !href.includes("?") && !body.classList.contains("menu-open")) { lenis ? lenis.scrollTo(0) : window.scrollTo(0, 0); return; }
     $(".transition__text").textContent = pageName(href);
     const cid = caseId(href), tc = cid && P[cid] ? P[cid].color : "";
     tc ? root.style.setProperty("--tc", tc) : root.style.removeProperty("--tc");
     store.set("pt", "1");
     tc ? store.set("ptc", tc) : store.del("ptc");
     const h = window.innerHeight;
-    gsap.timeline({ onComplete: () => (window.location.href = href) })
+    const dest = resolveNavHref(href);
+    gsap.timeline({ onComplete: () => (window.location.href = dest) })
       .set(transition, { y: h * 1.25 })
       .set(".transition__curve--top", { height: "18vh" })
       .set(".transition__word", { opacity: 0, y: 30 })
