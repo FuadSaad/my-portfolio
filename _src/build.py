@@ -33,6 +33,7 @@ pages = {
 
 TECH_COLORS = {
     "next.js": "#111111", "react": "#0EA5E9", "vite": "#646CFF", "tailwind css": "#06B6D4",
+    "typescript": "#3178C6", "drizzle orm": "#84CC16", "gemini ai": "#4285F4", "cheerio": "#E88C1F",
     "node.js": "#3C873A", "postgresql": "#336791", "prisma": "#2D3748", "wordpress": "#21759B",
     "elementor": "#92003B", "vercel": "#111111", "e-commerce": "#0F7A53", "fintech": "#127A54",
     "flutter": "#02569B", "dart": "#0175C2", "react native": "#61DAFB", "javascript": "#E5A910",
@@ -41,7 +42,10 @@ TECH_COLORS = {
     "xampp": "#FB7A24", "ai": "#7C3AED", "maps": "#34A853", "interactive maps": "#2563EB",
     "3d city": "#7C3AED", "google play": "#01875F", "gps": "#EA4335", "iot": "#0EA5E9",
     "ui design": "#F24E1E", "rest apis": "#0D9488", "bilingual (en/bn)": "#D97706",
-    "erp": "#2B3A55", "crm": "#7A4E2D", "pos": "#1F6F4A",
+    "erp": "#2B3A55", "crm": "#7A4E2D", "pos": "#1F6F4A", "erp integration": "#2563EB",
+    "logo & brand design": "#007664", "instruction": "#0F766E", "ai video production": "#7C3AED",
+    "claude ai workflows": "#D97706", "poster design": "#EC4899", "business development": "#2563EB",
+    "full it support": "#0F766E",
 }
 
 def set_meta(h, path, title, desc, image=None, noindex=False):
