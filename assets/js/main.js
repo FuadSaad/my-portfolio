@@ -133,7 +133,7 @@
       msg.value = `Hi Fuad, I’d like to build something similar to ${qp.get("project")}. `;
       updateCount();
       const p = Object.values(P).find((x) => x.title === qp.get("project"));
-      const map = { enterprise: "ERP / CRM / POS", mobile: "Mobile app", web: "Web development" };
+      const map = { enterprise: "ERP / CRM / POS", mobile: "Mobile app", web: "Web development", creative: "AI video production" };
       const chip = p && $$('.choice[data-name="services"] .choice__chip', form).find((c) => c.textContent.trim() === map[p.cat]);
       chip && chip.setAttribute("aria-pressed", "true");
     }
